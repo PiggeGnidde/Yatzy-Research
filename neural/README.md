@@ -1,6 +1,8 @@
 # Kan ett litet nät spela Yatzy inom en poäng från Bellman?
 
 Från tomt protokoll är Bellmans optimala medelpoäng 248,439989378. Gränsen för experimenten är därför 247,439989378. Den gäller medelvärdet över hela partier utan omstart.
+[Hel beslutsmotor i RTL](asic/) omfattar indatakodning, nät och beslutsurval. Syntes av den vinnande kretsen gav 34 969 NAND2-ekvivalenter med den angivna kostnadsmodellen.
+
 [Genetisk programmering och RTL](gp/) gav 247,4421 med 982 byte och 246,8573 med 498 byte. De nya modellerna använder heltal efter kodningen av indata.
 
 
