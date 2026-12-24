@@ -33,3 +33,5 @@ Hämta [Yatzy-Direkt.html](direct/Yatzy-Direkt.html) och öppna lokalt. Sidan in
 Se [resultat för MiniBellman](mini/results.txt) och [hela jämförelsen för Direktval](direct/results.tsv). Utvärderingen räknar över kastens sannolikheter och följer modellens egna beslut hela vägen. Kör från respektive underkatalog enligt [MiniBellmans instruktioner](mini/README.md) och [Direktvals instruktioner](direct/README.md).
 
 [Originalarkiven](archives/) innehåller båda experimenten som de levererades. I den uppackade versionen arbetar demoskripten i aktuell katalog.
+
+[Sequential Boolean machines](loop/README.md) · Four-clock policies, feedback controls, synthesis and interactive trace.
