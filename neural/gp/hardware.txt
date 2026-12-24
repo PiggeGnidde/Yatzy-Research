@@ -1,0 +1,158 @@
+free.gp
+PASS       10000
+=== scorer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1953 wires
+    49952 wire bits
+      734 public wires
+    24832 public wire bits
+        3 ports
+     1440 port bits
+     1448 cells
+      336   $add
+        6   $and
+      223   $gt
+        9   $logic_not
+      216   $lt
+       13   $mul
+      448   $mux
+      137   $neg
+        6   $or
+       40   $sub
+       14   $xor
+
+large.gp
+PASS       10000
+=== scorer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     4707 wires
+   139041 wire bits
+     1081 public wires
+    35936 public wire bits
+        3 ports
+     1440 port bits
+     3636 cells
+      955   $add
+        1   $and
+      368   $gt
+       49   $lt
+      556   $mul
+      417   $mux
+       48   $neg
+     1242   $sub
+
+one.gp
+PASS       10000
+=== scorer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     4642 wires
+   137426 wire bits
+     1061 public wires
+    35296 public wire bits
+        3 ports
+     1440 port bits
+     3583 cells
+      942   $add
+        1   $and
+      361   $gt
+       41   $lt
+      555   $mul
+      402   $mux
+       40   $neg
+     1241   $sub
+
+pure.gp
+PASS       10000
+=== scorer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1954 wires
+    49705 wire bits
+      745 public wires
+    25184 public wire bits
+        3 ports
+     1440 port bits
+     1443 cells
+      315   $add
+        6   $and
+      228   $gt
+       10   $logic_not
+      219   $lt
+       13   $mul
+      457   $mux
+      136   $neg
+        8   $or
+       40   $sub
+       11   $xor
+
+spruce.gp
+PASS       10000
+=== scorer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2706 wires
+    80651 wire bits
+      691 public wires
+    23456 public wire bits
+        3 ports
+     1440 port bits
+     2019 cells
+      502   $add
+      210   $gt
+       25   $lt
+      398   $mul
+      235   $mux
+       24   $neg
+      625   $sub
+
+tree.gp
+PASS       10000
+=== scorer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2704 wires
+    80587 wire bits
+      692 public wires
+    23488 public wire bits
+        3 ports
+     1440 port bits
+     2016 cells
+      500   $add
+      210   $gt
+       25   $lt
+      398   $mul
+      235   $mux
+       24   $neg
+      623   $sub
+        1   $xor
+
+pure.gp synth -noabc
+Found and reported 0 problems.
+
+3. Printing statistics.
+
+=== scorer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    20616 wires
+   153118 wire bits
+      745 public wires
+    24435 public wire bits
+        3 ports
+     1440 port bits
+    93502 cells
+    41506   $_AND_
+     9096   $_MUX_
+     5896   $_NOT_
+    12632   $_OR_
+    24372   $_XOR_
