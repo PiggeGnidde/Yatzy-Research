@@ -34,6 +34,7 @@ Early experiments are grouped by topic because not all original work package num
 | What is a choice of rows worth? | [WP17 sliding window](wp17), [WP18 permutations](wp18/WP18.csv) |
 | When should I play for victory? | [WP19 duels](wp19), [WP20 score differences](wp20/margin.csv) |
 | Can I infer my opponent’s card? | [WP20 decoder](wp20/README.txt), [results](wp20/means.txt) |
+| Can hiding a scorecard justify mixing moves? | [WP21 Bluff-Yatzy](wp21/README.md), [equilibrium proof](wp21/WP21-Bluff-Yatzy.pdf) |
 
 ## Scope and reproducibility
 
