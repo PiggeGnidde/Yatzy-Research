@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="654" viewBox="0 0 1060 654" font-family="system-ui, sans-serif">
+<rect width="1060" height="654" rx="18" fill="#101e30"/>
+<path stroke="#354860" d="M40 104H1020M525 133V547M40 567H1020"/>
+<text x="40" y="40" text-anchor="start" font-size="16" fill="#69dfc7" font-weight="650">YATZY    /    ÖPPNINGSKAST    /    65331</text>
+<text x="40" y="82" text-anchor="start" font-size="32" fill="#ecf4ff" font-weight="680">Så avgör bitfunktion 9 valet mellan 6 och 33</text>
+<text x="40" y="145" text-anchor="start" font-size="22" fill="#ecf4ff" font-weight="650">Sex bitar bildar en adress</text>
+<text x="453" y="181" text-anchor="middle" font-size="17" fill="#ffc075" font-weight="700">6</text>
+<text x="495" y="181" text-anchor="middle" font-size="17" fill="#69dfc7" font-weight="700">33</text>
+<text x="40" y="218" text-anchor="start" font-size="16" fill="#8da6c3" font-weight="400">5</text>
+<text x="68" y="218" text-anchor="start" font-size="17" fill="#ecf4ff" font-weight="400">Radbit 3 XNOR treornas bit 1</text>
+<text x="453" y="218" text-anchor="middle" font-size="21" fill="#ffc075" font-weight="700">1</text>
+<text x="495" y="218" text-anchor="middle" font-size="21" fill="#69dfc7" font-weight="700">0</text>
+<text x="40" y="260" text-anchor="start" font-size="16" fill="#8da6c3" font-weight="400">4</text>
+<text x="68" y="260" text-anchor="start" font-size="17" fill="#ecf4ff" font-weight="400">Ettornas bit 1 XOR två par ledig</text>
+<text x="453" y="260" text-anchor="middle" font-size="21" fill="#ffc075" font-weight="700">1</text>
+<text x="495" y="260" text-anchor="middle" font-size="21" fill="#69dfc7" font-weight="700">1</text>
+<text x="40" y="302" text-anchor="start" font-size="16" fill="#8da6c3" font-weight="400">3</text>
+<text x="68" y="302" text-anchor="start" font-size="17" fill="#ecf4ff" font-weight="400">Första kastet, förslag till omkast</text>
+<text x="453" y="302" text-anchor="middle" font-size="21" fill="#ffc075" font-weight="700">1</text>
+<text x="495" y="302" text-anchor="middle" font-size="21" fill="#69dfc7" font-weight="700">1</text>
+<text x="40" y="344" text-anchor="start" font-size="16" fill="#8da6c3" font-weight="400">2</text>
+<text x="68" y="344" text-anchor="start" font-size="17" fill="#ecf4ff" font-weight="400">Femmornas bit 1 XOR chans ledig</text>
+<text x="453" y="344" text-anchor="middle" font-size="21" fill="#ffc075" font-weight="700">1</text>
+<text x="495" y="344" text-anchor="middle" font-size="21" fill="#69dfc7" font-weight="700">1</text>
+<text x="40" y="386" text-anchor="start" font-size="16" fill="#8da6c3" font-weight="400">1</text>
+<text x="68" y="386" text-anchor="start" font-size="17" fill="#ecf4ff" font-weight="400">Sexornas bit 1</text>
+<text x="453" y="386" text-anchor="middle" font-size="21" fill="#ffc075" font-weight="700">0</text>
+<text x="495" y="386" text-anchor="middle" font-size="21" fill="#69dfc7" font-weight="700">0</text>
+<text x="40" y="428" text-anchor="start" font-size="16" fill="#8da6c3" font-weight="400">0</text>
+<text x="68" y="428" text-anchor="start" font-size="17" fill="#ecf4ff" font-weight="400">Treornas bit 2 OR sexor ledig</text>
+<text x="453" y="428" text-anchor="middle" font-size="21" fill="#ffc075" font-weight="700">1</text>
+<text x="495" y="428" text-anchor="middle" font-size="21" fill="#69dfc7" font-weight="700">1</text>
+<text x="40" y="490" text-anchor="start" font-size="18" fill="#ffc075" font-weight="400">Spara 6</text>
+<text x="170" y="490" text-anchor="start" font-size="19" fill="#ffc075" font-weight="650">111101  →  61  →  0</text>
+<text x="40" y="528" text-anchor="start" font-size="18" fill="#69dfc7" font-weight="400">Spara 33</text>
+<text x="170" y="528" text-anchor="start" font-size="19" fill="#69dfc7" font-weight="650">011101  →  29  →  +64</text>
+<text x="555" y="145" text-anchor="start" font-size="22" fill="#ecf4ff" font-weight="650">Den inlärda sanningstabellen</text>
+<text x="555" y="179" text-anchor="start" font-size="16" fill="#acc0d9" font-weight="400">Rad = tre höga bitar, kolumn = tre låga</text>
+<text x="639" y="218" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">000</text>
+<text x="585" y="253" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">000</text>
+<text x="685" y="218" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">001</text>
+<text x="585" y="292" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">001</text>
+<text x="731" y="218" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">010</text>
+<text x="585" y="331" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">010</text>
+<text x="777" y="218" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">011</text>
+<text x="585" y="370" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">011</text>
+<text x="823" y="218" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">100</text>
+<text x="585" y="409" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">100</text>
+<text x="869" y="218" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">101</text>
+<text x="585" y="448" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">101</text>
+<text x="915" y="218" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">110</text>
+<text x="585" y="487" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">110</text>
+<text x="961" y="218" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">111</text>
+<text x="585" y="526" text-anchor="middle" font-size="14" fill="#acc0d9" font-weight="400">111</text>
+<rect x="618" y="229" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="639" y="253" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="664" y="229" width="42" height="35" rx="5" fill="#28576a"/>
+<text x="685" y="253" text-anchor="middle" font-size="18" fill="#e4f9ff" font-weight="630">1</text>
+<rect x="710" y="229" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="731" y="253" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="756" y="229" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="777" y="253" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="802" y="229" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="823" y="253" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="848" y="229" width="42" height="35" rx="5" fill="#28576a"/>
+<text x="869" y="253" text-anchor="middle" font-size="18" fill="#e4f9ff" font-weight="630">1</text>
+<rect x="894" y="229" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="915" y="253" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="940" y="229" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="961" y="253" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="618" y="268" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="639" y="292" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="664" y="268" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="685" y="292" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="710" y="268" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="731" y="292" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="756" y="268" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="777" y="292" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="802" y="268" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="823" y="292" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="848" y="268" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="869" y="292" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="894" y="268" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="915" y="292" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="940" y="268" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="961" y="292" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="618" y="307" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="639" y="331" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="664" y="307" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="685" y="331" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="710" y="307" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="731" y="331" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="756" y="307" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="777" y="331" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="802" y="307" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="823" y="331" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="848" y="307" width="42" height="35" rx="5" fill="#28576a"/>
+<text x="869" y="331" text-anchor="middle" font-size="18" fill="#e4f9ff" font-weight="630">1</text>
+<rect x="894" y="307" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="915" y="331" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="940" y="307" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="961" y="331" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="618" y="346" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="639" y="370" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="664" y="346" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="685" y="370" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="710" y="346" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="731" y="370" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="756" y="346" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="777" y="370" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="802" y="346" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="823" y="370" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="848" y="346" width="42" height="35" rx="5" fill="#69dfc7"/>
+<text x="869" y="370" text-anchor="middle" font-size="18" fill="#101e30" font-weight="630">1</text>
+<rect x="894" y="346" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="915" y="370" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="940" y="346" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="961" y="370" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="618" y="385" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="639" y="409" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="664" y="385" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="685" y="409" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="710" y="385" width="42" height="35" rx="5" fill="#28576a"/>
+<text x="731" y="409" text-anchor="middle" font-size="18" fill="#e4f9ff" font-weight="630">1</text>
+<rect x="756" y="385" width="42" height="35" rx="5" fill="#28576a"/>
+<text x="777" y="409" text-anchor="middle" font-size="18" fill="#e4f9ff" font-weight="630">1</text>
+<rect x="802" y="385" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="823" y="409" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="848" y="385" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="869" y="409" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="894" y="385" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="915" y="409" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="940" y="385" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="961" y="409" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="618" y="424" width="42" height="35" rx="5" fill="#28576a"/>
+<text x="639" y="448" text-anchor="middle" font-size="18" fill="#e4f9ff" font-weight="630">1</text>
+<rect x="664" y="424" width="42" height="35" rx="5" fill="#28576a"/>
+<text x="685" y="448" text-anchor="middle" font-size="18" fill="#e4f9ff" font-weight="630">1</text>
+<rect x="710" y="424" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="731" y="448" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="756" y="424" width="42" height="35" rx="5" fill="#28576a"/>
+<text x="777" y="448" text-anchor="middle" font-size="18" fill="#e4f9ff" font-weight="630">1</text>
+<rect x="802" y="424" width="42" height="35" rx="5" fill="#28576a"/>
+<text x="823" y="448" text-anchor="middle" font-size="18" fill="#e4f9ff" font-weight="630">1</text>
+<rect x="848" y="424" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="869" y="448" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="894" y="424" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="915" y="448" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="940" y="424" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="961" y="448" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="618" y="463" width="42" height="35" rx="5" fill="#28576a"/>
+<text x="639" y="487" text-anchor="middle" font-size="18" fill="#e4f9ff" font-weight="630">1</text>
+<rect x="664" y="463" width="42" height="35" rx="5" fill="#28576a"/>
+<text x="685" y="487" text-anchor="middle" font-size="18" fill="#e4f9ff" font-weight="630">1</text>
+<rect x="710" y="463" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="731" y="487" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="756" y="463" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="777" y="487" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="802" y="463" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="823" y="487" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="848" y="463" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="869" y="487" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="894" y="463" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="915" y="487" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="940" y="463" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="961" y="487" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="618" y="502" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="639" y="526" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="664" y="502" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="685" y="526" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="710" y="502" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="731" y="526" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="756" y="502" width="42" height="35" rx="5" fill="#28576a"/>
+<text x="777" y="526" text-anchor="middle" font-size="18" fill="#e4f9ff" font-weight="630">1</text>
+<rect x="802" y="502" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="823" y="526" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<rect x="848" y="502" width="42" height="35" rx="5" fill="#ffc075"/>
+<text x="869" y="526" text-anchor="middle" font-size="18" fill="#101e30" font-weight="630">0</text>
+<rect x="894" y="502" width="42" height="35" rx="5" fill="#28576a"/>
+<text x="915" y="526" text-anchor="middle" font-size="18" fill="#e4f9ff" font-weight="630">1</text>
+<rect x="940" y="502" width="42" height="35" rx="5" fill="#1c3048"/>
+<text x="961" y="526" text-anchor="middle" font-size="18" fill="#8ca5c3" font-weight="630">0</text>
+<text x="40" y="604" text-anchor="start" font-size="18" fill="#ecf4ff" font-weight="540">Treparet låg 28 steg efter sexan. Funktion 3 och 6 tar ut varandra. Funktion 9 ger 36 stegs ledning.</text>
+<text x="40" y="634" text-anchor="start" font-size="15" fill="#adc3dd" font-weight="400">Ett steg är 1/1024 i nätets rangvärde. Bit 0 är den minst signifikanta biten. Tabell 9 i modellen odd.</text>
+</svg>

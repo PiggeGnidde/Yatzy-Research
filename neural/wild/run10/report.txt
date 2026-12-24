@@ -1,0 +1,120 @@
+6. Printing statistics.
+
+=== chip ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       19 wires
+      177 wire bits
+       19 public wires
+      177 public wire bits
+       10 ports
+       73 port bits
+        3 submodules
+        1   control
+        1   encoder
+        1   net
+
+=== control ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1146 wires
+     1288 wire bits
+       17 public wires
+      159 public wire bits
+       15 ports
+      133 port bits
+     1197 cells
+       67   $_DFF_P_
+      739   $_NAND_
+      391   $_NOT_
+
+=== net ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     6273 wires
+     6748 wire bits
+       26 public wires
+      501 public wire bits
+        7 ports
+       50 port bits
+     6380 cells
+      133   $_DFF_P_
+     4570   $_NAND_
+     1677   $_NOT_
+
+=== encoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    10075 wires
+    13239 wire bits
+      179 public wires
+     3343 public wire bits
+       11 ports
+      118 port bits
+    10043 cells
+       99   $_DFF_P_
+     6806   $_NAND_
+     3138   $_NOT_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+    17620 chip
+     1197 control
+    10043 encoder
+     6380 net
+
+        +----------Count including submodules.
+        | 
+    17513 wires
+    21452 wire bits
+      241 public wires
+     4180 public wire bits
+       43 ports
+      374 port bits
+        - memories
+        - memory bits
+        - processes
+    17620 cells
+      299   $_DFF_P_
+    12115   $_NAND_
+     5206   $_NOT_
+        3 submodules
+        1   control
+        1   encoder
+        1   net
+
+7. Executing Verilog backend.
+Dumping module `\chip'.
+Dumping module `\control'.
+Dumping module `\encoder'.
+Dumping module `\net'.
+
+8. Executing FLATTEN pass (flatten design).
+Deleting now unused module control.
+Deleting now unused module encoder.
+Deleting now unused module net.
+<suppressed ~3 debug messages>
+Removed 430 unused cells and 420 unused wires.
+
+9. Executing BLIF backend.
+
+10. Executing FLATTEN pass (flatten design).
+Deleting now unused module control.
+Deleting now unused module net.
+Deleting now unused module encoder.
+<suppressed ~3 debug messages>
+Removed 348 unused cells and 65 unused wires.
+
+11. Executing BLIF backend.
+======== ABC command line "cec gold.blif final.blif"
+Warning: Constant-0 drivers added to 504 non-driven nets in network "chip":
+enc.feature[0], enc.feature[1], enc.feature[2], enc.feature[3] ...
+Warning: Constant-0 drivers added to 43 non-driven nets in network "chip":
+enc.x[41][7], enc.x[53][14], enc.x[49][13], enc.x[43][14] ...
+Networks are equivalent.  Time =     5.28 sec

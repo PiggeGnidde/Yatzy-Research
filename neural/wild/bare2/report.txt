@@ -1,0 +1,96 @@
+6. Printing statistics.
+
+=== chip ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       19 wires
+      176 wire bits
+       19 public wires
+      176 public wire bits
+       10 ports
+       73 port bits
+        2 submodules
+        1   control
+        1   encoder
+
+=== control ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1009 wires
+     1150 wire bits
+       17 public wires
+      158 public wire bits
+       15 ports
+      132 port bits
+     1055 cells
+       63   $_DFF_P_
+      658   $_NAND_
+      334   $_NOT_
+
+=== encoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    16032 wires
+    33508 wire bits
+      535 public wires
+    18011 public wire bits
+       11 ports
+      117 port bits
+    15532 cells
+    10783   $_NAND_
+     4749   $_NOT_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+    16587 chip
+     1055 control
+    15532 encoder
+
+        +----------Count including submodules.
+        | 
+    17060 wires
+    34834 wire bits
+      571 public wires
+    18345 public wire bits
+       36 ports
+      322 port bits
+        - memories
+        - memory bits
+        - processes
+    16587 cells
+       63   $_DFF_P_
+    11441   $_NAND_
+     5083   $_NOT_
+        2 submodules
+        1   control
+        1   encoder
+
+7. Executing Verilog backend.
+Dumping module `\chip'.
+Dumping module `\control'.
+Dumping module `\encoder'.
+
+8. Executing FLATTEN pass (flatten design).
+Deleting now unused module control.
+Deleting now unused module encoder.
+<suppressed ~2 debug messages>
+
+9. Executing BLIF backend.
+
+10. Executing FLATTEN pass (flatten design).
+Deleting now unused module control.
+Deleting now unused module encoder.
+<suppressed ~2 debug messages>
+
+11. Executing BLIF backend.
+======== ABC command line "cec gold.blif final.blif"
+Warning: Constant-0 drivers added to 10240 non-driven nets in network "chip":
+$flatten\enc.$techmap$chip.sv:1032$shiftx$2342.$4\buffer[63:0][13], $flatten\enc.$techmap$chip.sv:1032$shiftx$2342.$4\buffer[63:0][14], $flatten\enc.$techmap$chip.sv:1032$shiftx$2342.$4\buffer[63:0][39], enc.key148[5] ...
+Warning: Constant-0 drivers added to 55 non-driven nets in network "chip":
+enc.sc[9], enc.key126[3], enc.key131[3], enc.key108[3] ...
+Networks are equivalent.  Time =     7.64 sec

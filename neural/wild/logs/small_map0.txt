@@ -1,0 +1,96 @@
+6. Printing statistics.
+
+=== chip ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       19 wires
+      177 wire bits
+       19 public wires
+      177 public wire bits
+       10 ports
+       73 port bits
+        3 submodules
+        1   control
+        1   encoder
+        1   net
+
+=== control ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1145 wires
+     1287 wire bits
+       17 public wires
+      159 public wire bits
+       15 ports
+      133 port bits
+     1196 cells
+       67   $_DFF_P_
+      736   $_NAND_
+      393   $_NOT_
+
+=== net ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     6319 wires
+     6794 wire bits
+       26 public wires
+      501 public wire bits
+        7 ports
+       50 port bits
+     6426 cells
+      133   $_DFF_P_
+     4616   $_NAND_
+     1677   $_NOT_
+
+=== encoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     9745 wires
+    12642 wire bits
+      172 public wires
+     3069 public wire bits
+       11 ports
+      118 port bits
+     9727 cells
+       99   $_DFF_P_
+     6575   $_NAND_
+     3053   $_NOT_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+    17349 chip
+     1196 control
+     9727 encoder
+     6426 net
+
+        +----------Count including submodules.
+        | 
+    17228 wires
+    20900 wire bits
+      234 public wires
+     3906 public wire bits
+       43 ports
+      374 port bits
+        - memories
+        - memory bits
+        - processes
+    17349 cells
+      299   $_DFF_P_
+    11927   $_NAND_
+     5123   $_NOT_
+        3 submodules
+        1   control
+        1   encoder
+        1   net
+
+7. Executing Verilog backend.
+Dumping module `\chip'.
+Dumping module `\control'.
+Dumping module `\encoder'.
+Dumping module `\net'.
