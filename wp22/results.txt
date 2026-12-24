@@ -1,0 +1,5 @@
+red mean 248.48466 SE 0.12128539379625017 min 101 max 346
+blue mean 248.48349 SE 0.12128002458213233 min 101 max 346
+same rolls red, ties, blue 10 99987 3
+independent rolls red, ties, blue 24697 402 24901
+reverse draw red, ties, blue 24901 402 24697
