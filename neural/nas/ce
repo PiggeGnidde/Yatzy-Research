@@ -1,0 +1,5 @@
+set -eu
+for t in E;do
+ g++ -std=c++17 -Ofast -march=native -mprefer-vector-width=512 -fopenmp -fno-strict-aliasing -DHEADER="\"$t.h\"" search.cpp -o run$t &
+done
+wait

@@ -1,0 +1,1 @@
+g++ -std=c++17 -O3 -march=native -mprefer-vector-width=512 -fno-strict-aliasing -fopenmp -DHEADER="\"$1.h\"" exact.cpp -o test$1

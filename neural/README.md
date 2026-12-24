@@ -10,6 +10,8 @@ Från tomt protokoll är Bellmans optimala medelpoäng 248,439989378. Gränsen f
 | Direktval, gles modell med 8-bitarsvikter, TinyFZ | 4 300 | 247,446375 | 0,993614 |
 | Direktval, gles modell med 8-bitarsvikter, TinyFY | 4 000 | 247,413771 | 1,026218 |
 | [Delade fyrabitarsvikter](int4/), dense24 | 2 136 | 247,458443 | 0,981547 |
+| [Arkitektursökning](nas/), r28 | 961 | 246,825358 | 1,614632 |
+| [Arkitektursökning](nas/), b6 | 1 976 | 247,471872 | 0,968117 |
 | Delade fyrabitarsvikter, locked | 992 | 246,790696 | 1,649294 |
 
 MiniBellman värderar återstående protokoll. En separat beräkning går igenom omkasten. [Kopplingsschemat](mini/MiniBellman.svg) visar tvåneuronsmodellen.
@@ -17,6 +19,8 @@ MiniBellman värderar återstående protokoll. En separat beräkning går igenom
 Direktval rangordnar möjliga handlingar med ett nätanrop per tur. Spelreglerna styr vilka handlingar som är tillåtna och ger radens omedelbara poäng. [TinyFZ.nn](direct/TinyFZ.nn) tar 9 060 byte inklusive mask och skalor. Aktiveringarna beräknas i flyttal. I [fyrabitarsförsöket](int4/README.md) delar alla handlingar samma nät. Då klarar dense24 gränsen med 1 068 byte och fler beräkningar per beslut. Det kan finnas mindre lösningar.
 
 ## Testa och reproducera
+
+[Öppna Paretofiguren lokalt](nas/Yatzy-Pareto.html) för att jämföra minne, beräkningsarbete och poängförlust. [b6](nas/README.md) klarar gränsen med en modellfil på 999 byte.
 
 Hämta [Yatzy-Direkt.html](direct/Yatzy-Direkt.html) och öppna lokalt. Sidan innehåller modellen och fungerar utan nätanslutning. Med 65331 i tomt protokoll sparar TinyFZ femman och sexan i första och andra kastet. I sista kastet stryker den liten stege.
 

@@ -1,0 +1,7 @@
+id	arch	EV	bytes	mac
+locked	Tidigare INT4 · 16 × 16	246.790695782	496	28816
+dense24	Tidigare INT4 · 24 × 24	247.458442714	1068	67848
+dense26	Tidigare INT4 · 26 × 26	247.483179868	1183	75478
+frozen	Tidigare INT4 · 32 × 32	247.643696739	1552	100192
+p1600	Tidigare INT4 · 32 × 32	247.410369262	1552	100192
+TinyFZ	Tidigare direktmodell · 8 bit	247.446375153	9060	4300

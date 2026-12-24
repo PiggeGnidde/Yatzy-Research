@@ -1,0 +1,58 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yatzy · Paretofronten</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px;max-width:1080px;background:#f3f5f5;color:#142e40;font:16px/1.48 system-ui,sans-serif}
+h1{font-size:clamp(25px,4vw,41px);letter-spacing:-.04em;margin:8px 0}p{margin:8px 0 16px}article{background:white;border:1px solid #dfe5e7;padding:18px;border-radius:16px}small{color:#006860;font-weight:bold;letter-spacing:2px}
+button,select{font:inherit;background:#f1f5f6;color:inherit;padding:8px;border:1px solid #c9d6d9;border-radius:8px}
+label{display:inline-block;margin:4px 12px 4px 0}svg{width:100%;display:block;min-width:600px}circle{cursor:pointer;stroke:white;stroke-width:1}circle:hover{stroke:#162838;stroke-width:3}text{font-family:system-ui;fill:#3a5363;font-size:14px}.scroll{overflow:auto}#detail{background:#e5f4ef;padding:12px;border-radius:9px}table{border-collapse:collapse;width:100%;background:white;font-size:15px}th,td{text-align:right;white-space:nowrap;border-bottom:1px solid #dce5e8;padding:8px}td:first-child,th:first-child{text-align:left}tbody tr{cursor:pointer}tbody tr:hover{background:#dcf4ea}h2{font-size:21px;margin:20px 0 8px}#legend{color:#415769;font-size:14px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 6px 0 12px}summary{cursor:pointer;font-weight:600}details{margin-top:18px}input{accent-color:#06756d}</style>
+<small>YATZY RESEARCH &nbsp; / &nbsp; EVOLUTION</small>
+<h1>Hur mycket minne kostar en poäng?</h1>
+<p>Varje punkt är en spelare. Närmare nedre vänstra hörnet är bättre. Målet är under 500 byte och högst en poängs förlust mot Bellman.</p>
+<article>
+<label>Vågrät axel <select id="axis"><option value="bytes">Byte</option><option value="mac">MAC per beslut</option></select></label>
+<label>Urval <select id="scope"><option value="exact">Verifierade</option><option value="near">Verifierade nära gränsen</option><option value="all">Alla försök</option><option value="small">Under 500 byte</option><option value="gen">Evolutionen</option></select></label>
+<label id="genbox" style="display:none">Generation <select id="gen"><option value="6">0–6</option><option value="0">0</option><option value="1">0–1</option><option value="2">0–2</option><option value="3">0–3</option><option value="4">0–4</option><option value="5">0–5</option></select></label>
+<label><input id="front" type="checkbox"> Bara 3D-fronten</label>
+<div class="scroll"><svg id="plot" viewBox="0 0 940 415"></svg></div>
+<div id="legend"><span class="dot" style="background:#087868"></span>Verifierad <span class="dot" style="background:#6d8ba5"></span>Simulering <span class="dot" style="background:#bf5626"></span>Vald modell · Linjen visar bästa förlust hittills längs vald axel.</div>
+<label>Visa modell <select id="model"></select></label><p id="detail"></p>
+</article>
+<h2 id="heading"></h2>
+<p>En modell på 3D-fronten saknar en konkurrent som är minst lika bra i alla tre måtten och strikt bättre i minst ett. Klicka på en punkt eller en rad. Tabellen visar endast fronten för aktuellt urval.</p>
+<div class="scroll"><table><thead><tr><th>Modell</th><th>Byte</th><th>MAC</th><th>Medelpoäng</th><th>Förlust</th><th>Standardfel</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details open><summary>Så läser du diagrammet</summary>
+<p>Referensen är 248,439989378 poäng från tomt protokoll. Grönt betyder att vi summerat över alla kast med flyttal. Blått visar en skattning från simulerade partier. En simulerad Paretofront kan ändras vid fler partier. Standardfelet tar inte hänsyn till att vinnarna valts bland många försök.</p>
+<p>MAC räknar multiplikation och addition i nätet för 65331 i första kastet med tomt protokoll. Gemensamma protokollsignaler beräknas en gång. De övriga ingångarna beräknas för 38 handlingar. För TinyFZ används 4 300 nollskilda vikter en gång per tur. Förbehandling, val av handling, kvadratrötter, aktiveringar och minnestrafik ingår inte. Byte är modellfilens storlek utan program, RAM och fast kodbok. Båda axlarna är linjära utom när byteintervallet är mycket stort, då används en logaritmisk byteaxel.</p></details>
+<script>
+const data=DATASET, el=id=>document.getElementById(id),fmt=(x,n=0)=>x.toLocaleString('sv-SE',{minimumFractionDigits:n,maximumFractionDigits:n});
+let active="b6";
+function draw(){
+ const key=el('axis').value,scope=el('scope').value;
+ el('genbox').style.display=scope=='gen'?'inline-block':'none';
+ const all=data.filter(d=>scope=='near'&&d.exact&&d.loss>=.9&&d.loss<=1.1&&d.bytes<2000||scope=='all'||scope=='exact'&&d.exact||scope=='small'&&d.bytes<500||scope=='gen'&&d.gen>=0&&d.gen<=Number(el('gen').value));
+ const front=all.filter(d=>!all.some(e=>e.bytes<=d.bytes&&e.mac<=d.mac&&e.loss<=d.loss&&(e.loss<d.loss||e.bytes<d.bytes||e.mac<d.mac))).sort((a,b)=>a[key]-b[key]||a.loss-b.loss);
+ const show=(el('front').checked?front:all).slice().sort((a,b)=>a[key]-b[key]||a.loss-b.loss);
+ if(!show.some(d=>d.id===active))active=show.reduce((a,b)=>a.loss<b.loss?a:b).id;
+ const zoom=scope=="near",log=key=='bytes'&&Math.max(...show.map(d=>d.bytes))>3000,lo=zoom?(key=="bytes"?880:54000):log?200:0,hi=zoom?(key=="bytes"?1250:80000):Math.max(...show.map(d=>d[key]),key=='bytes'?500:1)*1.06,top=zoom?1.09:Math.max(2,...show.map(d=>d.loss))*1.06;
+ const X=x=>74+836*(log?Math.log(x/lo)/Math.log(hi/lo):x/hi),Y=y=>358-310*(y-(zoom ? .93:0))/(top-(zoom ? .93:0));
+ let s='<text x="12" y="23">Förlust mot Bellman (poäng)</text>';
+ const line=(x,y,u,v,col='#dce6e8',w=1)=>s+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+col+'" stroke-width="'+w+'"/>';
+ for(let a=zoom ? .94:0;a<top-1e-6;a+=zoom ? .02:top>4?1:.5){line(74,Y(a),910,Y(a));s+='<text x="63" y="'+(Y(a)+5)+'" text-anchor="end">'+fmt(a,zoom?2:1)+'</text>'}
+ let unit=zoom?(key=='bytes'?50:5000):key=='bytes'?(hi<750?100:250):hi>90000?20000:10000;
+ let ticks=log?[250,500,1000,2000,4000,8000]:Array.from({length:Math.floor(hi/unit)+1},(_,i)=>i*unit);
+ for(let a of ticks){if(a<lo)continue;line(X(a),48,X(a),358);s+='<text x="'+X(a)+'" y="380" text-anchor="middle">'+fmt(a)+'</text>'}
+ s+='<text x="492" y="407" text-anchor="middle">'+(key=='bytes'?'Modellstorlek i byte'+(log?' (logaritmisk skala)':''):'MAC för första kastet 65331')+'</text>';
+ line(74,Y(1),910,Y(1),'#b5742e',1.6);if(key=='bytes'&&!zoom)line(X(500),48,X(500),358,'#b5742e',1.6);
+ let prev;for(let d of show)if(!prev||d.loss<prev.loss){if(prev){line(X(prev[key]),Y(prev.loss),X(d[key]),Y(prev.loss),'#578d84',1.8);line(X(d[key]),Y(prev.loss),X(d[key]),Y(d.loss),'#578d84',1.8)}prev=d}
+ let chosen=show.find(d=>d.id===active);
+ for(let d of [...show,chosen]){let x=X(d[key]),y=Y(d.loss);s+='<circle data-id="'+d.id+'" cx="'+x+'" cy="'+y+'" r="'+(d.id===active?8:d.exact?6:4.4)+'" fill="'+(d.id===active?'#bf5626':d.exact?'#087868':'#6d8ba5')+'"><title>'+d.id+' · '+d.bytes+' B · '+fmt(d.loss,3)+' p</title></circle>'}
+ s+='<text x="'+Math.min(851,X(chosen[key])+10)+'" y="'+(Y(chosen.loss)-11)+'" style="font-weight:bold">'+chosen.id+'</text>';
+ el('plot').innerHTML=s;
+ el('heading').textContent=front.length+' modeller på fronten av '+all.length+' i urvalet';
+ el('rows').innerHTML=front.map(d=>'<tr data-id="'+d.id+'"><td>'+d.id+'</td><td>'+fmt(d.bytes)+'</td><td>'+fmt(d.mac)+'</td><td>'+fmt(d.ev,4)+'</td><td>'+fmt(d.loss,4)+'</td><td>'+(d.exact?'Verifierad':fmt(d.se,3))+'</td></tr>').join('');
+ let d=chosen;el('model').innerHTML=show.map(z=>'<option '+(z.id===active?'selected':'')+'>'+z.id+'</option>').join('');
+ el('detail').textContent=d.id+' · '+d.arch+' · '+fmt(d.bytes)+' byte · '+fmt(d.mac)+' MAC · '+fmt(d.ev,4)+' poäng · '+(d.exact?'Verifierad':'Simulerad, standardfel '+fmt(d.se,3));
+ document.querySelectorAll('[data-id]').forEach(x=>x.onclick=()=>{active=x.dataset.id;draw()})
+}
+document.addEventListener('change',e=>{if(e.target.id=='model')active=e.target.value;draw()});draw();
+</script></html>

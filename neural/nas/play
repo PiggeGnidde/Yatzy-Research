@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+family=$(python3 -c 'import sys;print(chr(65+(open(sys.argv[1],"rb").read(1)[0]&7)))' "$1")
+if [[ ! -x advice$family || packed.h -nt advice$family || advice.cpp -nt advice$family || "$family.h" -nt advice$family ]];then
+ g++ -std=c++17 -O3 -march=native -ffunction-sections -fdata-sections -Wl,--gc-sections -DHEADER="\"$family.h\"" advice.cpp -o advice$family
+fi
+./advice$family "$@"
