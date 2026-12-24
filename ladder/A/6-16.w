@@ -1,0 +1,14 @@
+4 8.4375 small straight
+7 -11.625 chance
+8 7.375 yatzy
+45 7.25 upper
+47 1.5625 delta
+55 16 uncovered negative delta
+260 0.25 face
+265 1.625 upper open
+353 3.9375 large straight 4+
+354 8 large straight made
+365 24 small straight made
+378 0.25 two groups house sum
+382 0.625 5+ count
+386 2.6875 5+ two pairs open

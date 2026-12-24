@@ -1,0 +1,58 @@
+265 V +7 om valörens sifferrad är ledig.
+7 R Chans får −13.
+54 S −20 om en minusrad gör att saldot efteråt är negativt. *
+260 V Lägg till valören en gång, oavsett hur många du har.
+353 O Stor stege får +17 med minst fyra olika träffar.
+365 O Liten stege får +20 om den är komplett.
+378 O Båda paren får tvåparssumman om kåk är ledig.
+412 O Alla fem får +20 vid stor stege om den raden är ledig.
+4 R Liten stege får +7, även vid strykning.
+8 R Yatzy får +6, även vid strykning.
+45 S +5 till varje ledig sifferrad.
+414 O Alla fem får kåkens poäng vid kåk om den raden är ledig.
+475 V +3 för minst två femmor eller sexor om sifferraden är tagen och tretal är ledigt.
+1 R Två par får −4.
+14 R Stor stege får +6 om du stryker den.
+63 S Lägg till avvikelsen D när högst tre sifferrader är kvar. *
+395 O Alla 4–6 får +15 om två par är ledigt.
+446 V −22 om valörens rad är tagen och bara sifferrader återstår.
+70 S Ettor får +3.
+84 S Lägg till D om D är negativt och minst fyra sifferrader återstår. *
+358 O Stor stege får +24 om det är enda lediga raden.
+384 O Alla 5–6 får +15 om Chans är ledig.
+465 V −5 vid minst ett par om egen rad, Yatzy, kåk och fyrtal är tagna.
+2 R Tretal får −1.
+85 S Femmor och sexor får −3.
+263 V +1 för minst tre lika.
+364 O Liten stege får +15 vid minst fyra olika träffar.
+468 V +3 för sexor om sexraden är tagen och ett par är ledigt.
+0 R Ett par får −2.
+32 R Stor stege får −1 när högst tre rader återstår.
+64 S −4 vid negativt saldo efter valet och högst två lediga sifferrader. *
+71 S Tvåor får +2.
+442 O Alla fem får +4 vid kåk efter andra slaget om kåk är ledig.
+60 S +4 om raden säkrar bonusen nu. *
+69 S Dra bort valören en gång om bonusen redan är säkrad eller omöjlig.
+386 O Alla 5–6 får +2 om två par är ledigt.
+443 O Alla fem får +22 vid två par värda 22 om den raden är ledig.
+484 V −2 för tagen sifferrad när högst tre rader återstår.
+21 R Fyrtal får +4 när högst fem rader återstår.
+37 R Två par får −3 under omgång 1–6.
+86 S Sexor får −2.
+454 V −1 för en ensam tärning med ledig sifferrad efter andra slaget.
+474 V +1 för minst två lika i 4–6 om egen rad är tagen och fyrtal är ledigt.
+58 S −5 om sista sifferraden missar bonusen. *
+80 S −2 om saldot efter valet är lägre än −3. *
+379 O Båda paren får +2 efter andra slaget.
+423 O Slå om alla får +9 om högst två rader återstår och minst en är en sifferrad.
+453 V +3 om egen rad är ledig, saldot är 0 och högst två sifferrader återstår.
+96 S −1 vid exakt två av valören om minst fyra sifferrader återstår.
+277 V −4 för ledig sifferrad om bonusen redan är säkrad.
+283 V +2 för ledig sifferrad när högst fem rader återstår.
+369 O Liten stege får +19 om det är enda lediga raden.
+441 O Alla fem får +2 vid kåk om kåk är ledig och högst fem rader återstår.
+34 R Chans får −1 när högst tre rader återstår.
+291 V +2 för minst tre femmor eller minst tre sexor.
+315 V +2 till varje valör om tretal är ledigt och högst tre rader återstår.
+394 O Alla 4–6 får +21 om bara Chans återstår.
+435 O Alla 5–6 får +1 om både femmor och sexor syns.

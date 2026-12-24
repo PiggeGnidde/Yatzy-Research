@@ -1,0 +1,11 @@
+ for(string str:{"66666","55566","55666","11111","12345","44446","66665","56666","55555"}){
+ int h=210;while(h<462&&name(h)!=str)h++;if(h==462)continue;
+ int m=32767,b=0;
+ for(int u=0;u<8;u++){
+ auto &a=act[m][b];int i=h-210,k=a[2][i],j=a[0][i],p=pts[j][i];
+ cout<<"HAND "<<str<<" "<<m<<" EV "<<W[m][b][i]<<" KEEP "<<(k==210?"stay":name(k))<<" ROW "<<j<<" "<<p<<" ALT ";
+ for(int z=m;z;z&=z-1){int l=__builtin_ctz(z),v=pts[l][i];if(v)cout<<l<<":"<<v+W[m^(1<<l)][l<6?min(63,b+v):b][i]<<" ";}
+ cout<<endl;
+ if(k!=210)break;
+ if(j<6)b=min(63,b+p);m^=1<<j;
+ }}

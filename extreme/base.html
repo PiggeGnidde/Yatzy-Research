@@ -1,0 +1,35 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Yatzy • Rekordjakten</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#153835;font:16px/1.5 system-ui}main{max-width:760px;margin:auto;padding:16px}header{background:#084c42;color:white;padding:22px;border-radius:20px}small{font-size:12px;letter-spacing:1px;color:#ffdc91;font-weight:bold}h1{font: bold 34px Georgia;margin:6px 0}h2{font: bold 22px Georgia}p{margin:10px 0}label{display:block;font-weight:600}input{font:inherit;width:100%;accent-color:#09624e}input[type=number]{border:1px solid #bdcdc6;border-radius:9px;padding:8px;margin:6px 0}section{background:white;border:1px solid #dae2de;border-radius:18px;margin:12px 0;padding:16px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{background:#ecf3f0;color:#14514a;padding:8px 11px;border:0;border-radius:10px;margin:2px;cursor:pointer}strong{font-size:clamp(18px,4vw,27px);display:block;overflow-wrap:anywhere}#g{color:#994411}#a{color:#006452}svg{width:100%;display:block}details{margin-top:16px}summary{cursor:pointer}table{overflow-wrap:anywhere;table-layout:fixed;width:100%;border-collapse:collapse;font-size:14px;text-align:right}td,th{padding:5px;border-bottom:1px solid #eee}tr.active{background:#ffedc7}footer{font-size:14px}output{color:#ab4907}
+</style><main><header><small>APPLIED ABSURD MATHEMATICS</small><h1>Rekordjakten</h1>Svensk Yatzy · 15 rader · 50 bonus vid 63</header>
+<section><label>Antal oberoende partier<input id="num" type="number" min="1" max="1000000000000000" value="100" step="1"></label>
+<div id="preset"></div><p><label>Minst <output id="goal"></output> poäng<input id="target" type="range" min="329" max="374" value="329"></label></p>
+<h2>Chans att nå målet minst en gång</h2><div class="row"><div id="a">Maximera snittet<strong id="pa"></strong></div><div id="g">Jaga målet<strong id="pb"></strong></div></div>
+<svg viewBox="0 0 360 204" id="chart" role="img" aria-label="Sannolikhet att nå olika poänggränser"></svg>
+<div id="note"></div></section>
+<section><h2>Hur länge får du vänta?</h2><table><thead><tr><th>Antal partier</th><th>Snitt</th><th>Måljakt</th></tr></thead><tbody id="wait"></tbody></table>
+<p id="emp"></p><details><summary>Alla 46 poänggränser</summary><p>Genomsnittligt antal partier till första träff.</p><table><thead><tr><th>Minst</th><th>Snitt</th><th>Måljakt</th></tr></thead><tbody id="full"></tbody></table></details></section>
+<footer><b>Så läser du kurvan</b><p>Grönt visar en fast strategi som maximerar medelpoängen (248,44). Orange visar den högsta möjliga träffsannolikheten för varje förutbestämd gräns. Varje orange punkt kan kräva en annan strategi.</p>
+<p>Beräknat med dynamisk programmering. För N oberoende partier med sannolikheten p per parti blir chansen till minst en träff 1 − (1 − p)ᴺ. Väntetiden är 1/p i snitt. 19-reglersspelaren är en separat simulering. Inget av detta mäter din personliga förmåga.</p></footer></main>
+<script>
+const data=DATAHERE;
+const el=id=>document.getElementById(id),fmt=x=>Math.round(x).toLocaleString('sv-SE'),pct=p=>p>=.999999?'>99,9999 %':(100*p).toLocaleString('sv-SE',{maximumSignificantDigits:4})+' %';
+for(let n of [10,50,100,500,1000,10000,1000000,503000000,1360000000]){
+let b=document.createElement('button');b.textContent=fmt(n);b.onclick=()=>{el('num').value=n;draw()};el('preset').appendChild(b)}
+function draw(){
+let n=Math.max(1,Math.min(1e15,Math.round(+el('num').value||1))),m=+el('target').value,[,a,b,h]=data[m-329],P=p=>-Math.expm1(n*Math.log1p(-p)),X=v=>40+6.8*(v-329),Y=p=>165-148*p;
+el('goal').textContent=m;el('pa').textContent=pct(P(a));el('pb').textContent=pct(P(b));
+let svg='<g font-size="10" fill="#46645f">';
+for(let f of [0,.25,.5,.75,1])svg+='<text x="1" y="'+(Y(f)+3)+'">'+f*100+'%</text><path d="M40 '+Y(f)+'H346" stroke="#dee6e4"/>';
+for(let v of [329,335,340,345,350,355,360,365,370,374])svg+='<text text-anchor="middle" x="'+X(v)+'" y="184">'+v+'</text>';
+svg+='<path d="M'+X(m)+' 10V170" stroke="#9e8d61" stroke-dasharray="3 2"/>';
+for(let k of [1,2]){let c=k===1?'#006452':'#ad4b12';svg+='<polyline stroke="'+c+'" stroke-width="2.5" fill="none" points="'+data.map(d=>X(d[0])+','+Y(P(d[k]))).join(' ')+'"/><circle fill="'+c+'" cx="'+X(m)+'" cy="'+Y(P(data[m-329][k]))+'" r="4"/>'}
+el('chart').innerHTML=svg+'</g>';
+let median=data.filter(d=>P(d[1])>=.5).pop();
+el('note').textContent='Median för bästa resultat med snittstrategin efter '+fmt(n)+' partier är '+(median?median[0]:'under 329')+' poäng.';
+el('wait').innerHTML=[['I snitt',p=>1/p],['50 % chans',p=>Math.ceil(Math.log(.5)/Math.log1p(-p))],['95 % chans',p=>Math.ceil(Math.log(.05)/Math.log1p(-p))]].map(([s,f])=>'<tr><td>'+s+'</td><td>'+fmt(f(a))+'</td><td>'+fmt(f(b))+'</td></tr>').join('');
+el('emp').textContent='Vår 19-reglersspelare nådde minst '+m+' poäng '+fmt(h)+' gånger på en miljon partier.';
+el('full').innerHTML=data.map(([x,p,q])=>'<tr class="'+(x===m?'active':'')+'"><td>'+x+'</td><td>'+fmt(1/p)+'</td><td>'+fmt(1/q)+'</td></tr>').join('');
+}
+el('num').oninput=el('target').oninput=draw;draw();
+</script></html>

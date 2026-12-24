@@ -1,0 +1,11 @@
+import numpy as np
+x=np.loadtxt('test').reshape(-1,15,36)
+y=x.mean(0)
+np.set_printoptions(precision=3,suppress=True,linewidth=150)
+print(y[:,[1,8,9,10,11,12,13,14,15,16,17,18,19,20,35]])
+print('most valuable single',y[:,21:].argmax(1),y[:,21:].max(1))
+print('unique',(x[:,:,13]==1).mean(0))
+print('mean score',y[-1,2])
+print('max stderr',x[:,:,8:11].std(0).max()/len(x)**.5)
+print('0',x[0,:,:11])
+np.savetxt('means.txt',y)

@@ -1,0 +1,16 @@
+340_0 R 7916.52 residual 4.78243e-05 drop 0.570988 0.122766 0.115936  score 0.0329218 0.0241365 0.133252 
+1 viable:
+2 viable: 8(0.17) 10(3.70)
+3 viable: 12(1.65) 15(10.80)
+4 viable: 16(2.87) 20(20.02)
+5 viable: 20(3.11) 25(30.10)
+6 viable: 24(4.07) 30(53.93)
+pair viable:
+pairs viable: 22(0.01)
+trips viable:
+quads viable: 24(7.47)
+small viable: 15(4.22)
+large viable: 20(4.08)
+house viable: 26(1.11) 27(3.29) 28(6.33)
+chance viable: 28(1.24) 29(3.37) 30(6.25)
+yatzy viable: 50(27.65)

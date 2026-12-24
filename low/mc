@@ -1,0 +1,30 @@
+#pragma omp parallel for schedule(static)
+for(int block=0;block<10;block++){
+ mt19937 rng(20261223+block);uniform_int_distribution<int>die(0,5);
+ int lo=999,hi=0,hist[375]={};long long sum=0;string record;
+ for(int n=0;n<1000000;n++){
+ int m=32767,b=0,t=0,handslog[15][4];
+ for(int u=0;u<15;u++){
+ auto &A=act[m][b];int h=0;
+ for(int r=2;r>=0;r--){
+ while(h<210)h=child[h][die(rng)];
+ handslog[u][r+1]=h;
+ if(r&&A[r][h-210]<210)h=A[r][h-210];
+ }
+ int j=A[0][h-210],p=pts[j][h-210];handslog[u][0]=j;
+ t+=p;if(j<6)b=min(63,b+p);m^=1<<j;
+ }
+ t+=b==63?50:0;hist[t]++;sum+=t;hi=max(hi,t);
+ if(t<lo){
+ lo=t;ostringstream o;o<<n+1<<endl;
+ for(auto &a:handslog){
+ for(int i=3;i>=1;i--){for(int j=0;j<6;j++)o<<string(hands[a[i]][j],49+j);o<<" ";}
+ o<<a[0]<<" "<<pts[a[0]][a[1]-210]<<endl;
+ }
+ record=o.str();
+ }
+ }
+ ofstream f("block"+to_string(block));f<<lo<<" "<<hi<<" "<<sum<<endl<<record;
+ for(int x:hist)f<<x<<" ";cerr<<block<<" done "<<lo<<endl;
+}
+}

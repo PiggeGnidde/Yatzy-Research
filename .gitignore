@@ -1,0 +1,15 @@
+*.bin
+__pycache__/
+*.o
+.env
+.env.*
+wp20/Avkoda-Bellman.html
+wp20/test
+wp20/priors
+wp20/final.txt
+wp20/lead.csv
+wp18/all[456].txt
+genie/miljon.csv
+gen/t[0-9]*
+gen/x[0-9]*
+gen/p[0-9]*

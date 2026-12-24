@@ -1,0 +1,29 @@
+1 -4 two pairs
+4 8.1875 small straight
+5 7.75 large straight
+7 -11.8125 chance
+8 7.75 yatzy
+45 7.125 upper
+47 1.5625 delta
+55 18.0625 uncovered negative delta
+70 3.375 ones
+71 2.9375 twos
+74 2.75 last upper
+85 -3.3125 5 or 6
+260 0.25 face
+265 1.5625 upper open
+341 1 trips+ if open yatzy
+348 94 only upper
+353 3.6875 large straight 4+
+354 10 large straight made
+358 56 large straight only
+365 23.75 small straight made
+378 0.25 two groups house sum
+382 0.875 5+ count
+386 2.25 5+ two pairs open
+414 0.25 points house
+422 21.125 only upper reroll
+435 -0.5625 5+ both
+442 1.0625 second house
+466 -1.0625 low closed pair
+475 1 high trip pair

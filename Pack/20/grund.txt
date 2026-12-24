@@ -1,0 +1,18 @@
+265 V +7 om valörens sifferrad är ledig.
+7 R Chans får −13.
+54 S −20 om en minusrad gör att saldot efteråt är negativt. *
+260 V Lägg till valören en gång, oavsett hur många du har.
+353 O Stor stege får +17 med minst fyra olika träffar.
+365 O Liten stege får +20 om den är komplett.
+378 O Båda paren får tvåparssumman om kåk är ledig.
+412 O Alla fem får +20 vid stor stege om den raden är ledig.
+4 R Liten stege får +7, även vid strykning.
+8 R Yatzy får +6, även vid strykning.
+45 S +5 till varje ledig sifferrad.
+414 O Alla fem får kåkens poäng vid kåk om den raden är ledig.
+475 V +3 för minst två femmor eller sexor om sifferraden är tagen och tretal är ledigt.
+1 R Två par får −4.
+14 R Stor stege får +6 om du stryker den.
+63 S Lägg till avvikelsen D när högst tre sifferrader är kvar. *
+395 O Alla 4–6 får +15 om två par är ledigt.
+446 V −22 om valörens rad är tagen och bara sifferrader återstår.

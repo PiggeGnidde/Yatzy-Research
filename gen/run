@@ -1,0 +1,10 @@
+set -e
+export OMP_NUM_THREADS=8
+g++ -O3 -march=native -ffast-math -fopenmp dp.cpp -o dp
+(cd ../wp13; ../gen/dp mean t300 t320 t340 x287 x300 x313 x322 x332 p1 p2 p4 p7 >../gen/policy)
+g++ -O3 -march=native -fopenmp gen.cpp -o gen
+./gen 340 1 7916.41557 0 >t340
+./gen 320 1 561.80656 0 >t320
+./gen 300 1 200.11524 0 >t300
+for r in 1 2 4 7;do ./gen 332 0 $r 0 >p$r;done
+sed 's@./sim@./gen@;s/\.dat//' ../wp13/extra.sh | bash

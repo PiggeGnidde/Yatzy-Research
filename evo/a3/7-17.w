@@ -1,0 +1,15 @@
+0 -5.3125 pair
+1 -9.375 two pairs
+4 1.875 small straight
+7 -17.125 chance
+8 1 yatzy
+55 28 uncovered negative delta
+61 -6 surplus 4+
+66 6.3125 2 ahead
+260 0.3125 face
+265 1.8125 upper open
+351 1.0625 large straight length
+362 0.9375 small straight length
+378 0.3125 two groups house sum
+465 -1.3125 closed pair no major target
+475 1.1875 high trip pair

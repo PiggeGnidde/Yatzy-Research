@@ -1,0 +1,33 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Optimal Yatzy</title>
+<link rel="stylesheet" href="style.css?v=9">
+<header><div class="wrap"><span id="logo"></span><h1>Optimal Yatzy</h1><button disabled id="restart" onclick="resetGame()" class="outline">Nytt spel</button><button onclick="help.showModal()" aria-label="Spelregler och hjälp" class="question">?</button></div></header>
+<div id="wait" role="status" hidden></div><main id="playArea" class="wrap">
+<section><div id="variants" aria-label="Spelform"></div><div id="session" hidden></div><nav id="modes"></nav>
+<div class="felt">
+<div class="status"><span id="round"></span><span id="roll"></span></div>
+<div id="dice"></div>
+<div id="advice" aria-live="polite"></div><div id="actions"></div>
+</div>
+<div id="stats"></div>
+<button id="ranking" class="outline" onclick="showScores()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 2v6m-5 1h10"/></svg>Topplista och statistik</button>
+<div class="sync" id="saveStatus" role="status">Hämtar resultat …</div>
+<div class="paper info" id="analysis"></div>
+<div id="simulation" class="paper info" hidden><h2>Simulera hela spel</h2><p>Autopiloten spelar med ett nytt protokoll varje gång. Ditt parti fortsätter som vanligt.</p><div id="runs"></div><div id="results"></div></div>
+</section>
+<aside class="paper" id="protocol"><div class="heading"><h2>Protokoll</h2><strong id="score"></strong></div><div class="key"><span>Grönt = valbart</span> · Lås = taget · Streck = struket</div><div id="card"></div></aside>
+</main>
+<dialog id="restoreBox"><h2>Återställ resultat</h2><p id="restoreText"></p><p id="restoreLogin"></p><button class="outline" onclick="this.closest('dialog').close()">Stäng</button> <button class="outline" id="restoreYes">Lägg till</button></dialog>
+<dialog id="backupBox"><h2>Säkerhetskopia</h2><p>Kopiera länken och spara den privat. Öppna den när du är inloggad för att återställa upp till tio väntande spel.</p><textarea id="backupText" style="width:100%" rows="5" readonly onclick="this.select()"></textarea><button class="outline" onclick="this.closest('dialog').close()">Stäng</button></dialog>
+<dialog id="leader" aria-labelledby="lbTitle"><div class="heading"><h2 id="lbTitle">Mina resultat</h2><button class="question" aria-label="Stäng" onclick="$('leader').close()">×</button></div><div class="filters"><select aria-label="Spelform och mål" id="lbGame" onchange="chooseGroup()"></select><select id="lbMode" aria-label="Spelläge" onchange="drawScores()"></select></div><div id="lbStatus" class="sync"></div><button hidden id="importScores" class="outline" onclick="importScores()"></button><div id="lbData"></div></dialog>
+<dialog id="setup" aria-labelledby="setupTitle"><button class="question" style="float:right" onclick="$('setup').close()" aria-label="Stäng">×</button><h2 id="setupTitle">Nytt spel</h2><div id="types"></div><p id="explain"></p><h3 id="amount"></h3><div id="amounts"></div><p id="replace"></p><button id="launch" onclick="launch()">Starta</button></dialog>
+<dialog id="help"><button class="question" style="float:right" onclick="help.close()">×</button><h2>Så spelar du</h2>
+<p><b>Oracle</b> visar bästa draget. Efter ett omslag ligger dina lås kvar även om rådet ändras. Tryck på en tärning för att ändra valet. Du får släppa tidigare sparade tärningar. Välj en rad i protokollet om du vill skriva direkt.</p>
+<p><b>Coach</b> låter dig välja själv. Låsta tärningar ligger kvar efter omslaget. Tryck igen för att släppa dem. Efter varje beslut ser du vad bästa alternativet var och hur mycket ditt val kostade i snitt.</p>
+<p><b>Autopilot</b> spelar ett slag i taget eller hela partiet. Du kan byta läge under spelets gång.</p>
+<h3>Rekordjakt</h3><p>Välj 300, 320 eller 340 poäng. Råden minimerar väntetiden till målet med fria omstarter. Ett kast kostar alltid ett, oavsett hur många tärningar du slår. Kastvärdet är hur många kast ett val sparar i genomsnitt jämfört med omstart.</p>
+<h3>Blitz</h3><p>Välj 100 till 5 000 kast. Ditt bästa avslutade parti räknas. Varje försök börjar med en av 13 strategier från WP13, vald efter rekordet och återstående kast. Mot slutet reserveras minst ett kast per ledig rad. Det är en approximation till helt tidsoptimalt spel. Tabellerna är avrundade för mobilen. Autopilot spelar ett försök åt gången.</p>
+<p>Bonusläge visar hur många poäng du ligger över eller under tre av varje på ifyllda sifferrader.</p><h3>Regler</h3><p>Högst tre slag per omgång. Minst 63 på ettor till sexor ger 50 i bonus. Högsta paret räknas. Två par kräver olika valörer, liksom paret och tretalet i kåk. Stegarna är 1–5 och 2–6. Chans ger summan och Yatzy ger 50.</p>
+<h3>Tur och beslut i klassiskt spel</h3><p>Prognosen utgår från optimalt spel framöver. Vid varje slag bokförs ändringen från det valda dragets väntevärde som tur. Varje beslut kostar skillnaden mot det bästa draget. Startvärdet 248,44 plus tur minus beslutsförlust ger aktuell prognos, med viss avrundning.</p>
+<p>Partiet sparas lokalt i webbläsaren om lagring är tillåten.</p></dialog>
+<dialog id="confirmBox"><h2 id="query"></h2><button class="outline" onclick="confirmBox.close()">Avbryt</button> <button class="outline" id="yes">Fortsätt</button></dialog>
+<script src="engine.js"></script><script src="race.js?v=9"></script><script src="scores.js?v=9"></script><script src="odds.js?v=9"></script><script src="sync.js?v=9"></script><script src="game.js?v=9"></script></html>

@@ -1,0 +1,17 @@
+Omgång,Hand,Bellmans rad,Bellman,Genies rad,Genie
+1,11166,Ettor,3,Två_par,14
+2,11122,Liten_stege,0,Tvåor,4
+3,12345,Stor_stege,0,Liten_stege,15
+4,11233,Par,6,Treor,6
+5,12366,Chans,18,Par,12
+6,23456,Fyrtal,0,Stor_stege,20
+7,11112,Yatzy,0,Ettor,4
+8,34566,Tretal,0,Chans,24
+9,11111,Kåk,0,Yatzy,50
+10,44666,Sexor,18,Kåk,26
+11,66666,Tvåor,0,Sexor,30
+12,12666,Treor,0,Tretal,18
+13,16666,Fyror,0,Fyrtal,24
+14,44444,Femmor,0,Fyror,20
+15,55555,Två_par,0,Femmor,25
+,,Bonus,0,Bonus,50

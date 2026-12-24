@@ -1,0 +1,23 @@
+1 -4 two pairs
+4 7 small straight
+7 -13 chance
+8 6 yatzy
+14 6 scratch large straight
+45 5 upper
+54 -20 shortfall worsened
+63 1 last 3 upper delta
+70 3 ones
+84 1 early deficit
+260 1 face
+265 7 upper open
+353 17 large straight 4+
+358 24 large straight only
+365 20 small straight made
+378 1 two groups house sum
+384 15 5+ chance open
+395 15 4+ two pairs open
+412 1 points large straight
+414 1 points house
+446 -22 only upper rows closed face
+465 -5 closed pair no major target
+475 3 high trip pair

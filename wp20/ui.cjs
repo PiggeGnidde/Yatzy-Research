@@ -1,0 +1,2 @@
+const fs=require('fs'),els={},document={getElementById(i){return els[i]??={selectedIndex:0,click(){this.onclick()}}}}
+eval(fs.readFileSync('Avkoda-Bellman.html','utf8').split('<script>')[1].split('</script>')[0].replace('init()\n','init().then(()=>{console.log(els.metrics.innerHTML,els.err.textContent);if(!V||R.length!=15)throw Error();els.step.value=15;show();console.log(els.rows.innerHTML.slice(0,120))})\n'))

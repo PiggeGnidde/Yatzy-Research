@@ -1,0 +1,47 @@
+0 -5.3125 pair
+1 -9.5 two pairs
+2 -6.5625 trips
+4 2.875 small straight
+5 2.25 large straight
+7 -17.1875 chance
+8 2.1875 yatzy
+32 -1.1875 last 3 large straight
+42 -3 first 6 house
+53 1.1875 negative delta
+55 9 uncovered negative delta
+58 -11 last upper misses
+59 6.625 last upper bonus
+61 -5 surplus 4+
+66 4.8125 2 ahead
+67 0.6875 4 ahead
+70 5.3125 ones
+71 5 twos
+87 4.125 three
+260 0.3125 face
+265 1.5625 upper open
+270 2.375 open trips+
+281 0.3125 last short
+283 0.4375 late upper
+291 -0.625 high trips+
+292 -0.8125 low trips+
+319 0.1875 pair+ if open quads
+341 0.8125 trips+ if open yatzy
+351 1 large straight length
+367 0.9375 small straight second length
+369 39 small straight only
+375 -0.9375 two groups house open
+378 0.3125 two groups house sum
+379 0.5 two groups second
+384 3.75 5+ chance open
+395 3.5 4+ two pairs open
+399 1.9375 stop
+409 27.6875 made small straight
+414 0.125 points house
+420 3.5625 two pairs 20+
+427 3.0625 last upper reroll
+442 1.5625 second house
+454 -0.4375 single second
+465 -0.875 closed pair no major target
+468 0.75 closed six pair open
+475 0.8125 high trip pair
+484 -0.3125 late closed
