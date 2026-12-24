@@ -1,0 +1,5 @@
+export OMP_NUM_THREADS=3 OMP_WAIT_POLICY=PASSIVE
+g++ -std=c++17 -Ofast -march=native -mprefer-vector-width=512 -fopenmp -DWIDTH=$1 qat.cpp -o qatY$1
+./qatY$1 12000 $2Y 154 $2 $3 2>log$2Y
+python pack.py $2Y $1
+./test$1 $2Y.q >check$2Y

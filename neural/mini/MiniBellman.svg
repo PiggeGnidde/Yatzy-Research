@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#435972"/></marker>
+<style>
+text{font-family:DejaVu Sans;fill:#162f48;font-size:19px}
+.head{font-weight:bold;font-size:25px}.tiny{font-size:16px;fill:#49647c}.tag{font-size:16px;letter-spacing:2px;font-weight:bold;fill:#0a716c}
+.w{stroke:#435972;stroke-width:3;fill:none;marker-end:url(#arrow)}
+</style>
+</defs>
+<rect width="1120" height="760" fill="#f7fafc"/>
+<text x="42" y="46" class="tag">YATZY   /   MINI-BELLMAN</text>
+<text x="40" y="97" style="font-size:40px;font-weight:bold">Två neuroner och en linjär direktväg</text>
+<text x="42" y="134">18 insignaler   •   55 tränade parametrar   •   220 byte med 32-bitars flyttal</text>
+<g class="w">
+<path d="M275 244 H450"/>
+<path d="M316 244 V380 H358"/>
+<path d="M275 510 H316 V426 H358"/>
+<path d="M430 403 H472 V367 H515"/>
+<path d="M472 403 V517 H515"/>
+<path d="M786 244 H940 V359"/>
+<path d="M795 367 H856 L902 390"/>
+<path d="M795 517 H869 V449 L910 434"/>
+<path d="M940 449 V499"/>
+</g>
+<g fill="#435972"><circle cx="316" cy="244" r="6"/><circle cx="472" cy="403" r="6"/></g>
+<rect x="40" y="186" width="235" height="116" rx="15" fill="#e1eaf6"/>
+<text x="60" y="225" class="head">15 rader</text>
+<text x="60" y="257">1 = ledig</text><text x="60" y="282">0 = använd</text>
+<rect x="40" y="421" width="235" height="178" rx="15" fill="#e1eaf6"/>
+<text x="59" y="460" style="font-size:21px;font-weight:bold">3 bonusvariabler</text>
+<text x="59" y="498" style="font-size:17px">Kvarvarande valörer</text>
+<text x="59" y="531" style="font-size:17px">Uppskattat bonusläge</text>
+<text x="59" y="564" style="font-size:17px">Bonus ännu öppen?</text>
+<rect x="358" y="347" width="72" height="112" rx="12" fill="#233f5c"/>
+<g text-anchor="middle">
+<text x="394" y="390" style="fill:white;font-size:26px;font-weight:bold">18</text>
+<text x="394" y="421" style="fill:white;font-size:16px">in</text>
+<rect x="450" y="193" width="336" height="101" rx="15" fill="#e1eaf6" stroke="#a5bbd4"/>
+<text x="618" y="235" class="head">Viktad summa</text><text x="618" y="268">15 radvikter</text>
+<rect x="515" y="316" width="280" height="102" rx="15" fill="#d5f3ed" stroke="#6cbbad"/>
+<text x="655" y="356" class="head" style="fill:#066860">Neuron 1</text>
+<text x="655" y="390">tanh(w₁ᵀx − 0,159)</text>
+<rect x="515" y="466" width="280" height="102" rx="15" fill="#ffead2" stroke="#e1a363"/>
+<text x="655" y="506" class="head" style="fill:#984d09">Neuron 2</text>
+<text x="655" y="540">tanh(w₂ᵀx + 3,066)</text>
+<text x="850" y="348" style="font-size:17px;font-weight:bold">× 24,768</text>
+<text x="836" y="546" style="font-size:15px;font-weight:bold">× 25,322</text>
+<circle cx="940" cy="404" r="42" fill="#233f5c"/>
+<text x="940" y="420" style="font-size:45px;fill:white">Σ</text>
+<rect x="876" y="502" width="128" height="64" rx="12" fill="#233f5c"/>
+<text x="940" y="544" style="font-size:26px;fill:white;font-weight:bold">V̂(x)</text>
+<text x="940" y="595" class="tiny">Protokollets värde</text>
+<text x="940" y="617" class="tiny">i poäng</text>
+</g>
+<path d="M40 642 H1080" stroke="#c3d2e0" stroke-width="2"/>
+<text x="42" y="680" style="font-weight:bold">15 + 2 × (18 + 1 + 1) = 55 parametrar</text>
+<text x="42" y="717">Varje neuron har 18 ingångsvikter, en bias och en utgångsvikt. Visade tal är avrundade.</text>
+</svg>

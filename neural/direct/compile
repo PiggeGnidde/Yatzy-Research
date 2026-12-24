@@ -1,0 +1,2 @@
+#!/bin/bash
+g++ -std=c++17 -Ofast -march=native -mprefer-vector-width=512 -fopenmp -DWIDTH=$1 direct.cpp -o d$1

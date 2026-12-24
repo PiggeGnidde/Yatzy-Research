@@ -1,0 +1,42 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Direktval • Yatzy</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f5;color:#142d40;margin:auto;padding:20px;max-width:760px;font:16px system-ui}h1{font-size:30px;margin:6px 0}article{background:white;border-radius:20px;margin-top:16px;padding:20px}label{display:block;font-weight:600}input,select{font:inherit;color:inherit;padding:9px;border-radius:8px;border:1px solid #acbcc9;width:100%;margin-top:5px}input[type=checkbox]{width:auto;accent-color:#007970;margin-right:8px}#rows,.flex{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}#rows label{font-weight:400}small{color:#056958;letter-spacing:1px;font-weight:bold}#choice{font-size:26px;font-weight:700;color:#00695a;margin:8px 0}p{line-height:1.55}summary{cursor:pointer}#dice{letter-spacing:4px}li{padding:3px}
+</style>
+<small>YATZY / DIREKTVAL</small><h1>Vad ska jag spara?</h1>
+<div>Två lager med WIDTH_H neuroner vardera · EV_MODEL poäng i snitt</div>
+<article><div class="flex">
+<label>Tärningar<input id="dice" inputmode="numeric" maxlength="5" value="65331"></label>
+<label>Kast<select id="turn"><option value="2">Första</option><option value="1">Andra</option><option value="0">Tredje</option></select></label>
+<label>Summa upptill<input id="pts" type="number" min="0" max="105" value="0"></label>
+</div><p>Markera de rader som är <b>lediga</b>.</p><div id="rows"></div></article>
+<article><small>NÄTETS VAL</small><div id="choice"></div><div id="alternatives"></div></article>
+<p>Nätet rangordnar möjliga sparade tärningar och protokollrader. Beslutsvärdena gäller bara jämförelsen mellan valen i den här situationen. Marginalerna är inga prognoser för slutpoängen.</p>
+<details><summary>Hur fungerar det?</summary><p>Protokoll och bonusläge matas in i nätet. Det ger 210 värden per omkast och 45 värden för att välja rad. Tärningarna styr vilka värden som används och ger radens ordinarie poäng. Vid lika värden väljs omkast före rad. Modellen körs lokalt. Ange ett möjligt protokoll, programmet kontrollerar inte historiken.</p></details>
+<script>
+const bytes=Uint8Array.from(atob('MODEL_BYTES'),c=>c.charCodeAt(0)),view=new DataView(bytes.buffer),H=view.getUint32(0,true);
+let pos=4;
+function read(n){let s=view.getFloat32(pos,true);pos+=4;let mask=pos;pos+=Math.ceil(n/8);return Float32Array.from({length:n},(_,i)=>bytes[mask+(i>>3)]&(128>>(i%8))?s*view.getInt8(pos++):0)}
+const A=read(64*H),B=read(H*H),C=read(H*465);
+function layer(x,w,n){let y=new Float32Array(n);for(let i=0;i<x.length;i++)for(let j=0;j<n;j++)y[j]+=Math.fround(x[i]*w[n*i+j]);return n===465?y:y.map(v=>v>0?v:Math.fround(.05)*v)}
+const names='Ettor,Tvåor,Treor,Fyror,Femmor,Sexor,Par,Två par,Tretal,Fyrtal,Liten stege,Stor stege,Kåk,Chans,Yatzy'.split(','),get=id=>document.getElementById(id);
+get('rows').innerHTML=names.map(t=>'<label><input type="checkbox" checked>'+t+'</label>').join('');
+const holds=[];
+function gen(d,left){if(d.length===6){if(!left)holds.push(d);return}for(let i=0;i<=left;i++)gen([i,...d],left-i)}
+for(let i=0;i<=4;i++)gen([],i);
+function update(){
+let m=[...document.querySelectorAll('input[type=checkbox]')].map(e=>+e.checked),r=Math.max(0,63-Number(get('pts').value)),k=+get('turn').value,dice=get('dice').value,n=m.reduce((a,b)=>a+b),out=get('choice');get('alternatives').innerHTML='';
+if(!/^[1-6]{5}$/.test(dice)||!n||!get('pts').checkValidity()){out.textContent='Ange fem tärningar, en giltig summa och minst en ledig rad.';return}
+let sq=0,t=0,c=0;for(let i=1;i<=6;i++){sq+=m[i-1]*i*i;t+=m[i-1]*i;c+=m[i-1]}
+let u=3*t-r,clip=v=>Math.max(-2,Math.min(2,v)),x=[...m,1,n*.1,1/n,Math.fround(Math.sqrt(sq))*.1,+(r===0),+(r>5*t),+(r>0&&r<=5*t),clip(u/Math.fround(Math.sqrt(sq+.25))),clip(u*Math.fround(.2))];
+for(let i=1;i<=6;i++)for(let z=0;z<=5;z++)x.push(m[i-1]*clip(Math.fround(Math.fround(u+(z-3)*i+Math.fround(.45))*Math.fround(1/Math.fround(Math.sqrt(sq-i*i*m[i-1]+.25))))));
+x.push(c/4,r/63,+(n===1),+(n===2));
+let v=layer(layer(layer(new Float32Array(x),A,H),B,H),C,465),d=Array(6).fill(0),a=[];
+for(let f of dice)d[f-1]++;
+if(k)holds.forEach((h,i)=>{if(h.every((j,g)=>j<=d[g]))a.push([v[i+210*(k-1)],i?'Spara '+h.map((z,g)=>String(g+1).repeat(z)).join('').split('').join(' '):'Slå om alla'])});
+let sc=d.map((z,i)=>z*(i+1)),sum=sc.reduce((a,b)=>a+b),best=z=>Math.max(0,...d.map((j,i)=>j>=z?i+1:0)),pairs=d.filter(z=>z>=2).length;
+sc.push(2*best(2),pairs===2?d.reduce((s,j,i)=>s+(j>=2?2*(i+1):0),0):0,3*best(3),4*best(4),d.slice(0,5).every(Boolean)?15:0,d.slice(1).every(Boolean)?20:0,pairs===2&&best(3)?sum:0,sum,best(5)?50:0);
+m.forEach((z,i)=>{if(z)a.push([Math.fround(v[420+(i<6?6*i+d[i]:30+i)]+sc[i]),sc[i]?names[i]+' · '+sc[i]+' p':'Stryk '+names[i].toLowerCase()])});
+a.sort((x,y)=>y[0]-x[0]);out.textContent=a[0][1];get('alternatives').innerHTML=a.length>1?'Närmast efter i rankningen<ol start="2">'+a.slice(1,4).map(q=>'<li>'+q[1]+'</li>').join('')+'</ol>':'';
+}
+document.addEventListener('input',update);update();
+</script></html>
