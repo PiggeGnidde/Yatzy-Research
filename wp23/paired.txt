@@ -1,0 +1,7 @@
+Red1 mean 0.5001305 paired SE 0.0002274803715
+R2B1 changed 0 deltaA 0 SE 0
+B1R2 changed 0 deltaA 0 SE 0
+R1B2 changed 0 deltaA 0 SE 0
+B2R1 changed 0 deltaA 0 SE 0
+R2B2 changed 0 deltaA 0 SE 0
+B2R2 changed 0 deltaA 0 SE 0

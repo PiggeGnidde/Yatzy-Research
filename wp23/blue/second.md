@@ -1,0 +1,5 @@
+Jag behåller första versionen. I båda filerna fick B precis samma fördelning på första turen. Av 100 000 öppningar gav 49 011 noll, 21 848 gav 15, 26 133 gav 18 och 3 008 gav 50. Det är förenligt med samma beslut och gemensamma slumpserier. Min B stryker exempelvis femtalet på slutkastet 4 4 4 1 2 och sparar trissen till nästa tur. Med 5 5 5 1 2 tar den däremot 15.
+
+En tydlig skillnad är ofarlig. Efter öppningen 0 och A:s svar 10 fick min B 15 poäng 2 180 gånger och 18 poäng 1 890 gånger. Motståndarens B fick i stället 15 respektive 18 i 1 871 och 2 241 fall. Tio måste vara ett par, eftersom en kåk med summan tio skulle kräva att både paret och trissen består av tvåor. A står alltså på 112 och har bara kåk kvar. B:s 115 och 118 slår båda noll och förlorar mot varje kåk, som ger minst sju. Att bara byta mellan dessa utfall ändrar ingenting.
+
+Jag fick 64 355,5 matchpoäng som A och 35 673 som B. Överskottet på 28,5 på 200 000 matcher ger knappast stöd för en fördel. Jag fann ingen tydlig exploaterbar avvikelse och vill undvika att anpassa mig till slumpvariation.
