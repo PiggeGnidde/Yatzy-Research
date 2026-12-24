@@ -1,0 +1,2 @@
+series,n,wins,ties,losses,share,pairedSE,asStarter,asSecond,mean,opponentMean
+train,10000,4967,65,4968,0.49995,0.0019244,0.5056,0.4943,247.1159,243.4365

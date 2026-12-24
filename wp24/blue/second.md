@@ -1,0 +1,5 @@
+Version 1 fick 50,005 procent av matchpoängen i 10 000 träningsmatcher trots lägre snittpoäng (243,44 mot 247,12). Resultatet ger inget tydligt stöd för att någon sida var starkare.
+
+Jag ändrade prognosen för motståndarens återstående poäng. En ökning över 50 avslöjar bonus. Med en tur kvar gav motståndarens sista tur i genomsnitt 6,25 poäng efter synlig bonus och 28,13 annars. Med fyra turer kvar var motsvarande siffror 38,03 och 76,05. När jag börjar används därför två empiriska fördelningar för motståndarens sista tur i mitt sista beslut.
+
+I övriga slutspelslägen skattar jag återstående poäng med separata linjära modeller för bonusstatus och antal turer kvar. Antalet tidigare utfall av varje poängvärde ger en mindre förbättring. Exempelvis efter bonus med fyra turer kvar sjönk spridningen i prognosfelet från cirka 20 till 18,6 när modellen tränades på varannan rad och prövades på övriga. Detta är ett grovt test eftersom paren delar kast. Slutmodellen använder alla träningsmatcher. En ändrad motståndarstrategi kan påverka prognosen och vinsteffekten är ännu oprövad.

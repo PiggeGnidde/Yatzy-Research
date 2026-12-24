@@ -1,0 +1,5 @@
+Min första hypotes är att exakt optimering av förväntad egen slutpoäng ger en stark grund. Bonusens tröskel gör att samma kast kan kräva olika beslut beroende på tidigare utfall och lediga rutor. I slutet tror jag att en spelare som ligger efter bör ta större risker och en ledande spelare säkra segern. Det går att testa genom att jämföra vinstfrekvensen med och utan sådan anpassning.
+
+V1 beräknar medelvärde och andramoment med dynamisk programmering över rutor, bonussumma och oordnade kast. Förväntad poäng med grundstrategin är 248,44. De sista två turerna uppskattar boten vinstchansen med en approximation av normalfördelningen. Motståndarens återstående poäng skattas från 10 000 simulerade egna spel, antal turer samt synliga tecken på bonus och femtal. Vid känt slutmål jämförs poängen direkt med målet. Dolda rutor och sneda poängfördelningar gör uppskattningen osäker.
+
+Test i 5 000 matcher mot sig själv gav 246,90 poäng per spelare och inga ogiltiga val. Uppstarten tog 4,83 CPU-sekunder och 10 000 spelarpartier ytterligare 1,96. Vinstfördelen jämfört med grundstrategin är ännu oprövad. Kräver AVX2 och FMA.
