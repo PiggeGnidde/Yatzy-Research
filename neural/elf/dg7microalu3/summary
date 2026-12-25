@@ -1,0 +1,140 @@
+6. Printing statistics.
+
+=== chip ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       23 wires
+      227 wire bits
+       23 public wires
+      227 public wire bits
+       10 ports
+       73 port bits
+        3 submodules
+        1   control
+        1   encoder
+        1   net
+
+=== control ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      739 wires
+      886 wire bits
+       18 public wires
+      165 public wire bits
+       15 ports
+      126 port bits
+      782 cells
+       60   $_DFF_P_
+      472   $_NAND_
+      250   $_NOT_
+
+=== net ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2338 wires
+     2654 wire bits
+       34 public wires
+      350 public wire bits
+       12 ports
+      115 port bits
+     2430 cells
+      103   $_DFF_P_
+     1702   $_NAND_
+      625   $_NOT_
+        1 submodules
+        1   mask
+
+=== mask ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      394 wires
+      427 wire bits
+       13 public wires
+       46 public wire bits
+       10 ports
+       29 port bits
+      396 cells
+       10   $_DFF_P_
+      282   $_NAND_
+      104   $_NOT_
+
+=== encoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     6982 wires
+     9926 wire bits
+      177 public wires
+     3099 public wire bits
+       14 ports
+      147 port bits
+     6937 cells
+       83   $_DFF_P_
+     4632   $_NAND_
+     2222   $_NOT_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+    10545 chip
+      782 control
+     6937 encoder
+     2430 net
+      396   mask
+
+        +----------Count including submodules.
+        | 
+    10476 wires
+    14120 wire bits
+      265 public wires
+     3887 public wire bits
+       61 ports
+      490 port bits
+        - memories
+        - memory bits
+        - processes
+    10545 cells
+      256   $_DFF_P_
+     7088   $_NAND_
+     3201   $_NOT_
+        3 submodules
+        1   control
+        1   encoder
+        1   net
+
+7. Executing Verilog backend.
+Dumping module `\chip'.
+Dumping module `\control'.
+Dumping module `\encoder'.
+Dumping module `\mask'.
+Dumping module `\net'.
+
+8. Executing FLATTEN pass (flatten design).
+Deleting now unused module control.
+Deleting now unused module encoder.
+Deleting now unused module mask.
+Deleting now unused module net.
+<suppressed ~4 debug messages>
+
+9. Executing BLIF backend.
+
+10. Executing FLATTEN pass (flatten design).
+Deleting now unused module control.
+Deleting now unused module net.
+Deleting now unused module mask.
+Deleting now unused module encoder.
+<suppressed ~4 debug messages>
+Removed 9 unused cells and 5 unused wires.
+
+11. Executing BLIF backend.
+======== ABC command line "cec gold.blif final.blif"
+Warning: Constant-0 drivers added to 152 non-driven nets in network "chip":
+ctl.prior[22], ctl.prior[21], $flatten\nn.$auto$alumacc.cc:578:replace_alu$4062.CO[2], $flatten\nn.$auto$alumacc.cc:578:replace_alu$4077.CO[4] ...
+Warning: Constant-0 drivers added to 20 non-driven nets in network "chip":
+enc.x[4][13], enc.sc[9], enc.delta[8], enc.delta[9] ...
+Networks are equivalent.  Time =     1.96 sec
