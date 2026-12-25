@@ -1,0 +1,83 @@
+module chip(input clk,rst,start,input [14:0] dice,m,input [6:0] upper,input [1:0] rolls,output reg [5:0] choice,output reg signed [29:0] winner,output reg done);
+localparam E=@E,H=@H;
+reg [5:0] action,j;
+reg [3:0] k;
+reg [6:0] i;
+reg [1:0] bitpos;
+wire wr=action[5];
+wire [3:0] row=action[3:0];
+wire [5:0] deficit=upper>=63?0:63-upper;
+reg [2:0] u[0:6];
+reg [63:0] x;reg [13:0] rankkey,tiekey;
+integer a,b,n,s,p,q,tr,quad,top,sc;
+always @* begin
+ n=0;s=0;p=0;q=0;tr=0;quad=0;top=0;sc=0;u[0]=0;
+ for(a=1;a<=6;a=a+1)begin
+ u[a]=0;
+ for(b=0;b<5;b=b+1)if((wr||action[b])&&dice[3*b+:3]==a)u[a]=u[a]+1;
+ n=n+u[a];s=s+a*u[a];
+ if(u[a]>top)top=u[a];
+ if(u[a]>=2)begin q=p;p=a;end
+ if(u[a]>=3)tr=a;
+ if(u[a]>=4)quad=a;
+ end
+ rankkey={1'b0,n[2:0],(n==4?{5'd0,s[4:0]}:{u[6][1:0],u[5][1:0],u[4][1:0],u[3][1:0],u[2][1:0]})};
+ if(wr)begin
+ rankkey={1'b1,9'd0,row};
+ case(row)
+ 6:sc=2*p;7:sc=q?2*(p+q):0;8:sc=3*tr;9:sc=4*quad;
+ 10:sc=top==1&&!u[6]?15:0;11:sc=top==1&&!u[1]?20:0;
+ 12:sc=tr&&q?s:0;13:sc=s;14:sc=top==5?50:0;
+ default:sc=u[row+1]*(row+1);
+ endcase end
+ x=0;x[20:0]={deficit,m};
+ if(E==0)begin
+ for(a=1;a<=6;a=a+1)x[21+3*(a-1)+:3]=wr?0:u[a];
+ x[39]=!wr&&rolls==2;x[43:40]=wr?row:0;x[44]=wr;
+ x[47:45]=wr&&row<6?u[row+1]:0;
+ end else begin
+ for(a=1;a<=6;a=a+1)for(b=0;b<4;b=b+1)x[21+4*(a-1)+b]=(!wr||(E==2&&row==a-1))&&u[a]>b;
+ x[45]=!wr&&rolls==2;
+ for(a=0;a<15;a=a+1)x[46+a]=wr&&row==a;
+ if(E==1)x[63:61]=wr&&row<6?u[row+1]:0;
+ else x[61]=wr&&row<6&&u[row+1]==5;
+ end
+end
+reg [4:0] token;
+wire [12:0] addr=i<64?{1'b0,j,i[5:0]}:i==64?{7'b1000000,j}:i==65?{3'b101,k,j}:{9'b110000000,k};
+always @* begin case(addr)
+@ROM
+default:token=0;endcase end
+reg signed [11:0] h;
+reg signed [21:0] z;
+reg signed [29:0] sum;
+wire signed [29:0] src=i==65?$signed(h):$signed(z);
+wire signed [29:0] term=i<=64?((i==64||x[i[5:0]])?$signed({1'b0,token[3:0]}):0):(token[bitpos]?(src<<<bitpos):0);
+wire signed [29:0] base=i<=64?$signed(h):i==65?$signed(z):sum;
+wire signed [29:0] total=base+(token[4]?-term:term);
+always @(posedge clk)begin
+ done<=0;
+ if(rst)i<=127;
+ else if(start)begin
+ action<=rolls==0?32:0;winner<=-500000000;tiekey<=0;i<=67;
+ end else if(i==67)begin
+ if(wr&&!m[row])i<=68;
+ else begin i<=0;j<=0;k<=0;bitpos<=0;h<=0;z<=0;sum<=sc*512;end
+ end else if(i<64)begin h<=total;i<=i+1;end
+ else if(i==64)begin h<=total<0?0:total;i<=65;end
+ else if(i==65)begin
+ bitpos<=bitpos+1;z<=total;
+ if(bitpos==3)begin h<=0;
+ if(j==H-1)begin i<=66;j<=0;if(total<0)z<=0;end
+ else begin j<=j+1;i<=0;end end end
+ else if(i==66)begin
+ bitpos<=bitpos+1;sum<=total;
+ if(bitpos==3)begin z<=0;k<=k+1;
+ if(k==15)begin
+ if(total>winner||(total==winner&&rankkey<tiekey))begin winner<=total;choice<=action;tiekey<=rankkey;end
+ i<=68;end else i<=0;end end
+ else if(i==68)begin
+ if(action==46)begin done<=1;i<=127;end
+ else begin action<=action==30?32:action+1;i<=67;end end
+end
+endmodule
