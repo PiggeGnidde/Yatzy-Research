@@ -1,5 +1,7 @@
 # Augmented Yatzy
 
+**Update.** [Exact Recall subgames and integer bounds](compression/README.md) narrow the empty-card interval to **[260.157764, 264.722618]**. The earlier experiments below are retained for comparison.
+
 The full bank yields **318.934993** expected points, compared with **248.439989** without a bank. For Recall, the restricted and relaxed models yield **260.01709** and **266.723419**. The exact starting value remains open.
 
 Two independent variants. The objective is expected final score for a single player. Dice are fair and independent. Up to three rolls per turn. Fifteen Scandinavian rows, 50 bonus at 63, two distinct pairs, house exactly 3+2, highest qualifying face for pair and kinds. A missed category scores zero.
