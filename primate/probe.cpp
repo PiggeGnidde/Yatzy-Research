@@ -47,9 +47,12 @@ A choose(double*v,int*idx,int n,double& out){
 }
 double early=0,rival=0;
 int signalTurn=16;
+// Evaluate bonus probability alongside the utility-optimal action at each node.
+double prob[M][64];
 void solve(int b,int u){
-    Policy &p=*(P[b][u]=new Policy);
-    double w[462],v[211];
+    if(!P[b][u])P[b][u]=new Policy;
+    Policy &p=*P[b][u];
+    double w[462],v[211],z[462];
     int ids[15],n=0;
     for(int x=b;x;x&=x-1)ids[n++]=__builtin_ctz(x);
     for(int i=0;i<252;i++){
@@ -62,23 +65,62 @@ void solve(int b,int u){
             v[j]=reward+V[b^(1<<j)][min(63,u+(j<6?q:0))];
         }
         p.act[0][i]=choose(v,ids,n,w[210+i]);
+        int j=p.act[0][i].a;
+        z[210+i]=prob[b^(1<<j)][min(63,u+(j<6?s[j][i]:0))];
     }
     for(int r=1;r<=3;r++){
         for(int l=209;l>=0;l--){
             int k=ord[l],*a=down[k];
+            z[k]=(z[a[0]]+z[a[1]]+z[a[2]]+z[a[3]]+z[a[4]]+z[a[5]])/6;
             v[k]=w[k]=(w[a[0]]+w[a[1]]+w[a[2]]+w[a[3]]+w[a[4]]+w[a[5]])/6;
         }
         if(r==3){
             V[b][u]=w[0];
+            prob[b][u]=z[0];
             return;
         }
         for(int i=0;i<252;i++){
             v[210]=w[i+210];
             p.act[r][i]=choose(v,options[i],nh[i],w[i+210]);
+            int k=p.act[r][i].a;
+            if(k!=210)z[i+210]=z[k];
+        }
+    }
+}
+// After eight turns, average uniformly over compatible lower masks.
+void parExperiment(){
+    prep();
+    prob[0][63]=1;
+    cout<<"utility,open_upper_mask,par,masks,p_bonus,remaining_score,min_p,max_p\n";
+    for(int bonus:{50,25,10,0}){
+        V[0][63]=bonus;
+        for(int n=1;n<=7;n++){
+#pragma omp parallel for schedule(dynamic,4)
+            for(int b=1;b<M;b++)if(__builtin_popcount(b)==n)
+                for(auto x=ok[b];x;x&=x-1)solve(b,__builtin_ctzll(x));
+        }
+        for(int a:{7,3,56})for(int plus:{0,3,4,5,6,9,10,11}){
+            int u=63+plus;
+            for(int j=0;j<6;j++)if(a>>j&1)u-=3*(j+1);
+            if(u>63)continue;
+            double sum=0,score=0,lo=1,hi=0;
+            int count=0;
+            for(int b=a;b<M;b+=64){
+                if(__builtin_popcount(b)!=7||!(ok[b]>>u&1))continue;
+                double p=prob[b][u];
+                sum+=p;
+                score+=V[b][u]+(50-bonus)*p;
+                lo=min(lo,p);
+                hi=max(hi,p);
+                count++;
+            }
+            if(count)cout<<bonus<<","<<a<<","<<plus<<","<<count<<","<<sum/count
+                         <<","<<score/count<<","<<lo<<","<<hi<<"\n";
         }
     }
 }
 int main(int argc,char**argv){
+    if(argc==2 && string(argv[1])=="par"){parExperiment();return 0;}
     if(argc==4||argc==5){
         early=stod(argv[1]);
         rival=stod(argv[2]);

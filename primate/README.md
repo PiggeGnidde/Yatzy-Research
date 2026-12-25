@@ -57,3 +57,9 @@ Each grid row gives B Y C D T in that order. Submit complete batches of 16 rows.
 * demo.py checks likelihood consistency and reports the grid maximum. For local sample planning it uses symmetric perturbations in rows 2–11 of grid.txt and an empirical Fisher matrix. Targets are marginal 95% normal-interval half-widths of 50, 20, 3, .02 and .15 respectively, estimating all five jointly. These are asymptotic planning figures for independent games under the specified model. Small estimates need simulation-based coverage checks. A small grid is a smoke test, not a continuous fit.
 
 Final scorecards omit the order of bonus completion and rival signals. Estimating time or opponent effects from them alone would require assumptions about the hidden histories. Keep personal input files outside the public repository.
+
+## Par after eight turns
+
+Run `./probe par > par.csv` after building probe. Par is the sum of written upper scores minus three times the sum of their face values. A +6 with 1–3 open means 51 upper points and 12 still needed. Mask 7 leaves 1–3 open, 3 leaves 1–2 and 56 leaves 4–6. The seven remaining rows include every compatible lower subset with equal weight. These are controlled scenarios. Historical frequency and playing order are unknown.
+
+For each subjective bonus utility, propagate the probability of reaching 63 under the same maximizing actions as the value recursion. Remaining score includes the real 50-point bonus and excludes earlier row scores. The chosen utility stays fixed through the rest of play. A zero weight is an extreme sensitivity check. The probability depends on tie breaking for equal expected points. For mask 7 and +6, cutting the weight from 50 to 25 costs about 0.18 points while ignoring the bonus costs about 12.06.
