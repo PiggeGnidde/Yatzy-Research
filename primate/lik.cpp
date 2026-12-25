@@ -9,6 +9,7 @@ void likelihood(int m,int b){
     int n=__builtin_popcount(b),u=0;
     for(int j=0;j<6;j++)if(!(b>>j&1))u+=obs[m][j];
     u=min(63,u);
+    auto &table=plan(b,u);
     F w[462],p[462],end[252],values[15][51];
     int ids[15],ns=0;
     for(int x=b;x;x&=x-1){
@@ -58,6 +59,22 @@ void likelihood(int m,int b){
         }
     }
     L[m][b]=p[0];
+#ifdef VISITS
+    // Each group of eight lanes repeats one parameter set. Tilt full histories
+    // by exp(+/- .01 * number of live turns in a regime). Lane 7 excludes
+    // histories that ever went below par with an attainable bonus.
+    int faces=0;
+    for(int j=0;j<6;j++)if(b>>j&1)faces+=j+1;
+    if(u<63 && u+5*faces>=63){
+        int par=u+3*faces-63;
+        int regime=par<0?0:par<5?1:2;
+        for(int base:{0,8}){
+            L[m][b][base+1+2*regime]*=expf(.01f);
+            L[m][b][base+2+2*regime]*=expf(-.01f);
+            if(regime==0)L[m][b][base+7]=0;
+        }
+    }
+#endif
 }
 int main(int argc,char**argv){
     if(argc!=2)return 1;

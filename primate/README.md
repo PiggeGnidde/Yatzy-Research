@@ -63,3 +63,29 @@ Final scorecards omit the order of bonus completion and rival signals. Estimatin
 Run `./probe par > par.csv` after building probe. Par is the sum of written upper scores minus three times the sum of their face values. A +6 with 1–3 open means 51 upper points and 12 still needed. Mask 7 leaves 1–3 open, 3 leaves 1–2 and 56 leaves 4–6. The seven remaining rows include every compatible lower subset with equal weight. These are controlled scenarios. Historical frequency and playing order are unknown.
 
 For each subjective bonus utility, propagate the probability of reaching 63 under the same maximizing actions as the value recursion. Remaining score includes the real 50-point bonus and excludes earlier row scores. The chosen utility stays fixed through the rest of play. A zero weight is an extreme sensitivity check. The probability depends on tie breaking for equal expected points. For mask 7 and +6, cutting the weight from 50 to 25 costs about 0.18 points while ignoring the bonus costs about 12.06.
+
+## V3. Replanning at par thresholds
+
+At the start of each turn compute par as the written upper subtotal minus three times the sum of the filled faces. Below zero, from zero through four, and from five onward use different bonus utilities. Plan as if that utility will stay fixed, then replan next turn. This behavioral assumption allows a change of mind. It is not a commitment strategy that anticipates future preferences. The utility of a successful bonus is discounted from turn 15. The thresholds are fixed hypotheses. The observed end card and each hypothetical mask determine par, so the likelihood integrates over unobserved timing. Once 63 is reached, truncating the upper subtotal at 63 is harmless for actions.
+
+The original five-column commands still work. V3 reads seven columns per candidate in this order.
+
+```text
+B_below B_0_to_4 B_5_plus Y C D T
+```
+
+With a local file of 17 cards, use the following commands. Redirect any personal results outside this repository.
+
+```sh
+export OMP_NUM_THREADS=8
+make lik3 prim3 visits3
+./lik3 /path/to/cards.txt < grid3.txt | python3 compare3.py
+head -2 grid3.txt | python3 visits3.py /path/to/cards.txt
+make recovery
+```
+
+The example grid is an exploratory, nonuniform search with repeated controls and sensitivity checks, including inverted regimes. Grid maxima and leave-one-card-out scores depend on the menu. The ordered model includes equality. The free model also permits reversals. Search density, parameter boundaries and small samples preclude treating these contrasts as calibrated tests. A proper prospective check would freeze the search before collecting new games.
+
+The visits diagnostic needs exactly two candidate rows. It estimates conditional expected numbers of turns in each regime while 63 is still possible and has not been reached. It applies opposite exponential tilts to the likelihood at each visit and differentiates the log likelihood by a central difference of step 0.01. A separate lane excludes all histories visiting a live below-par state. The resulting probabilities describe latent paths under the chosen policy, not observed moves.
+
+The synthetic recovery test simulates 136 cards under (200,100,50,110,0,.05,.5). The 16-way grid varies the three utilities and discount rate, fixing all other parameters at truth. It reports eight disjoint samples of 17 and a bootstrap of this one synthetic pool. Bootstrap frequencies are conditional diagnostics, not independent estimates of power or confidence levels. All examples exclude personal scorecards.

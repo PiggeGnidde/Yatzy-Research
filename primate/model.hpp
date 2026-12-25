@@ -1,6 +1,20 @@
 #include "game.hpp"
 using F=float __attribute__((vector_size(64)));
-F table[M][64], B,Y,C,disc,noise;
+using Values=F[M][64];
+F B,Y,C,disc,noise;
+#ifdef PAR_POLICY
+Values plans[3];
+F weights[3];
+inline Values& plan(int b,int u){
+    int par=u-63;
+    for(int j=0;j<6;j++)if(b>>j&1)par+=3*(j+1);
+    return plans[par<0?0:par<5?1:2];
+}
+#else
+Values plans[1];
+inline Values& plan(int,int){return plans[0];}
+#endif
+auto *table=plans[0];
 int holds[252][33],nh[252],roll[210][7776],nr[210];
 float gum[65536];
 void prep(){
@@ -80,25 +94,39 @@ bool nextBlock(){
     if(cin.eof())return false;
     for(int i=0;i<16;i++){
         float bb,yy,cc,dd,tt;
+#ifdef PAR_POLICY
+        if(!(cin>>weights[0][i]>>weights[1][i]))throw runtime_error("Incomplete par grid");
+#endif
         if(!(cin>>bb>>yy>>cc>>dd>>tt)||dd<0||dd>=1||tt<=0)
         throw runtime_error("Expected 16 complete B Y C D T rows with 0<=D<1 and T>0");
         B[i]=bb;
+#ifdef PAR_POLICY
+        weights[2][i]=bb;
+#endif
         Y[i]=yy;
         C[i]=cc;
         disc[i]=1-dd;
         noise[i]=tt;
     }inv=1.f/noise;
-    table[0][63]=B/disc;
-    for(int n=1;n<=15;n++){
+    // Replan once per turn, holding the current bonus weight fixed in forecasts.
+    for(auto &policy:plans){
+        table=policy;
+#ifdef PAR_POLICY
+        B=weights[&policy-plans];
+#endif
+        table[0][63]=B/disc;
+        for(int n=1;n<=15;n++){
 #pragma omp parallel for schedule(dynamic,4)
-        for(int b=1;b<M;b++)if(__builtin_popcount(b)==n){
-            unsigned long long seen=0;
-            for(auto x=ok[b];x;x&=x-1){
-                int u=U(b,__builtin_ctzll(x));
-                if(!(seen>>u&1))solve(b,u,n);
-                seen|=1ull<<u;
+            for(int b=1;b<M;b++)if(__builtin_popcount(b)==n){
+                unsigned long long seen=0;
+                for(auto x=ok[b];x;x&=x-1){
+                    int u=U(b,__builtin_ctzll(x));
+                    if(!(seen>>u&1))solve(b,u,n);
+                    seen|=1ull<<u;
+                }
             }
         }
     }
+    table=plan(M-1,0);
     return true;
 }

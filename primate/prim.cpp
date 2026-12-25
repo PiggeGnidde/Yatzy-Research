@@ -8,6 +8,7 @@ void play(int a,Card& card,mt19937 &g){
         return x+gum[g()>>16]*noise[a];
     };
     for(int n=15;n;n--){
+        auto &table=plan(b,u);
         float w[462],v[2][211],p[15][51];
         for(int x=b;x;x&=x-1){
             int j=__builtin_ctz(x),c=b^(1<<j);
