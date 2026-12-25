@@ -35,6 +35,7 @@ Early experiments are grouped by topic because not all original work package num
 | When should I play for victory? | [WP19 duels](wp19), [WP20 score differences](wp20/margin.csv) |
 | Can I infer my opponent’s card? | [WP20 decoder](wp20/README.txt), [results](wp20/means.txt) |
 | Can hiding a scorecard justify mixing moves? | [WP21 Bluff-Yatzy](wp21/README.md), [equilibrium proof](wp21/WP21-Bluff-Yatzy.pdf) |
+| What are six reserve dice or a single score replacement worth? | [Bank and Recall](augmented/README.md), [64 starting banks](augmented/bank.csv) |
 | How small can a network get within one point of optimal play? | [Comparison](neural/README.md), [MiniBellman](neural/mini), [direct policy](neural/direct), [all direct results](neural/direct/results.tsv) |
 
 ## Scope and reproducibility
