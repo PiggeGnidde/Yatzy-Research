@@ -39,3 +39,5 @@ Se [resultat för MiniBellman](mini/results.txt) och [hela jämförelsen för Di
 [Direkta beslut på tio klockcykler](pulse/README.md) · 20 vippor och 9 246 NAND2-ekvivalenter.
 
 [Tre parallella spår och Paretofront](noel/README.md) · grindbudget, iterationer och fri återkoppling.
+
+[Seriell mikroarkitektur](serial/README.md) · 15 687 NAND2-ekvivalenter inom en poäng.
