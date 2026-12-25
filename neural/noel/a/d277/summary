@@ -1,0 +1,33 @@
+6. Printing statistics.
+
+=== chip ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     9346 wires
+    10460 wire bits
+     1117 public wires
+     2231 public wire bits
+        8 ports
+       48 port bits
+     8256 cells
+       20   $_DFF_P_
+     5833   $_NAND_
+     2403   $_NOT_
+
+7. Executing Verilog backend.
+Dumping module `\chip'.
+
+8. Executing FLATTEN pass (flatten design).
+
+9. Executing BLIF backend.
+
+10. Executing FLATTEN pass (flatten design).
+
+11. Executing BLIF backend.
+======== ABC command line "cec gold.blif final.blif"
+Warning: Constant-0 drivers added to 25 non-driven nets in network "chip":
+$auto$alumacc.cc:578:replace_alu$8986.CO[2], $auto$alumacc.cc:578:replace_alu$9461.CO[4], $auto$alumacc.cc:578:replace_alu$9317.CO[2], $auto$alumacc.cc:578:replace_alu$9479.CO[2] ...
+Warning: Constant-0 drivers added to 16 non-driven nets in network "chip":
+h277x105[1], h277x126[1], h277x201[1], h277x173[1] ...
+Networks are equivalent.  Time =     1.06 sec
