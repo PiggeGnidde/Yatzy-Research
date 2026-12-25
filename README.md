@@ -36,6 +36,7 @@ Early experiments are grouped by topic because not all original work package num
 | Can I infer my opponent’s card? | [WP20 decoder](wp20/README.txt), [results](wp20/means.txt) |
 | Can hiding a scorecard justify mixing moves? | [WP21 Bluff-Yatzy](wp21/README.md), [equilibrium proof](wp21/WP21-Bluff-Yatzy.pdf) |
 | What are six reserve dice or a single score replacement worth? | [Bank and Recall](augmented/README.md), [64 starting banks](augmented/bank.csv) |
+| Can we distinguish bonus urgency from bonus value? | [Primathjärne-Bellman](primate/README.md), [scratch decisions](primate/probe.cpp), [likelihood demo](primate/demo.py) |
 | How small can a network get within one point of optimal play? | [Comparison](neural/README.md), [MiniBellman](neural/mini), [direct policy](neural/direct), [all direct results](neural/direct/results.tsv) |
 
 ## Scope and reproducibility
