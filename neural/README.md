@@ -35,3 +35,5 @@ Se [resultat för MiniBellman](mini/results.txt) och [hela jämförelsen för Di
 [Originalarkiven](archives/) innehåller båda experimenten som de levererades. I den uppackade versionen arbetar demoskripten i aktuell katalog.
 
 [Sequential Boolean machines](loop/README.md) · Four-clock policies, feedback controls, synthesis and interactive trace.
+
+[Direkta beslut på tio klockcykler](pulse/README.md) · 20 vippor och 9 246 NAND2-ekvivalenter.

@@ -1,0 +1,2 @@
+s=open('exact.cpp').read().replace('setup();','setup();readV();').replace('#pragma omp parallel','double gap=0,live=0;\n #pragma omp parallel').replace('+:ev,drop,cnt','+:ev,drop,cnt,gap,live').replace('ev+=out','live+=out[i][y];gap+=out[i][y]*(V[m][r]-V[m^(1<<i)][s]-y-50*(r&&!s));ev+=out').replace('cerr<<h<<" "<<flush;', 'cout<<16-h<<" "<<setprecision(12)<<live<<" "<<gap<<endl;')
+open("byturn.cpp","w").write(s)
