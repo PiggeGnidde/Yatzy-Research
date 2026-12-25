@@ -1,0 +1,21 @@
+s=s.replace("action=inner?","action=inner&&i!=87?").replace("hand[","hand[").replace('inner&&!outer','inner&&i!=87&&!outer').replace('held<=rankkey;','').replace('inner?held:rankkey','rankkey').replace('reg [13:0] held;','')
+s=s.replace('wire [W-1:0] val=total','wire [W-1:0] val=total').replace('acc[W-1:0]:val','acc[W-1:0]:peak').replace('if(inner)begin if(val>peak)peak<=val;i<=84;end else i<=87;', 'if(!inner||val>peak)peak<=val;if(inner)i<=84;else i<=87;')
+if 'r' in sys.argv:
+ s=s.replace("if(candidate>best||(candidate==best&&key<tiekey))","if(candidate>best||tiekey==16383)").replace("tiekey<=key;","tiekey<=0;")
+if 'p' in sys.argv:
+ s=s.replace('wire [W-1:0] val=total< -32768?0:total>=32768?{W{1\'b1}}:(total+32768)>>(16-W);', "wire [W-1:0] val={~total[15],total[14:16-W]};")
+if 'c' in sys.argv:
+ import re
+ wts=list(map(int,Path('g64-16pfr').read_text().split()[3:]))
+ A=wts[:5184]; B=wts[5184:6208]; C=wts[6208:6224]
+ js=[i for i in range(64) if any(x>0 for x in A[i::64])]
+ ks=[i for i,x in enumerate(C) if x]
+ assert (len(js),len(ks))==(53,7)
+ tab={}
+ for j,old in enumerate(js):
+  for i,t in enumerate(A[old::64]):tab[j*64+i if i<64 else 4096+j if i==64 else 7168+j*16+i-65]=t
+  for k,o in enumerate(ks):tab[5120+k*64+j]=B[16*old+o]
+ for k,o in enumerate(ks):tab[6144+k]=C[o]
+ s=s[:s.index('case(addr)')+10]+'\n'+''.join(f'{a}:token={abs(t)+16*(t<0)};\n' for a,t in sorted(tab.items()) if t)+s[s.index('default:token'):]
+ s=s.replace('H=64','H=53').replace('k==15','k==6').replace('reg [3:0] k;', 'reg [2:0] k;').replace("3'b101,k,j","4'b1010,k,j").replace("9'b110000000,k","10'b1100000000,k")
+ s=s.replace('z<=0;k<=k+1;', 'z<=0;k<=k+1;')
