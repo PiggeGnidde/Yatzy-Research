@@ -89,3 +89,12 @@ The example grid is an exploratory, nonuniform search with repeated controls and
 The visits diagnostic needs exactly two candidate rows. It estimates conditional expected numbers of turns in each regime while 63 is still possible and has not been reached. It applies opposite exponential tilts to the likelihood at each visit and differentiates the log likelihood by a central difference of step 0.01. A separate lane excludes all histories visiting a live below-par state. The resulting probabilities describe latent paths under the chosen policy, not observed moves.
 
 The synthetic recovery test simulates 136 cards under (200,100,50,110,0,.05,.5). The 16-way grid varies the three utilities and discount rate, fixing all other parameters at truth. It reports eight disjoint samples of 17 and a bootstrap of this one synthetic pool. Bootstrap frequencies are conditional diagnostics, not independent estimates of power or confidence levels. All examples exclude personal scorecards.
+
+## Bonus first, then lower scores
+
+Run `make priority && OMP_NUM_THREADS=8 ./priority` with GCC and GMP development headers. See [priority.csv](priority.csv) for the numerical results.
+
+1. Maximize the probability of reaching 63. Keep every action that attains the maximum. All lower rows are equivalent for this objective, so the state needs only their count, the open upper mask and the capped subtotal. With n turns left the common denominator is 6^(15n), padding unused dice with dummy outcomes. GMP integer comparisons preserve exact ties through rerolls and row choices.
+2. On the full scorecard maximize expected lower points among those actions, breaking remaining ties by upper points (lower). Alternatively maximize expected total points under the same primary restriction (points). The standard control optimizes expected points directly. These expectations use doubles and the lower objective uses a 1e-10 tie tolerance.
+
+Threshold 0 allows free placement. For thresholds 1 and 3, while the bonus is still attainable and undecided, a final hand must go to an open upper row with at least that many matching dice if one exists. Otherwise use a lower row if available. Rerolls remain optional and are optimized under this rule. Once the bonus is secured or impossible, placement is free. The lower column excludes the bonus. The program checks that the full recursion reproduces the primary probability and the standard control reproduces the reference mean.

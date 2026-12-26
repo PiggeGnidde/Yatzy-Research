@@ -1,0 +1,154 @@
+#include "game.hpp"
+#include <gmpxx.h>
+
+// The bonus objective only distinguishes the *number* of lower rows left.
+// All dice not rolled are padded with dummy rolls, hence one common
+// denominator 6^(15*n) for a state with n turns left.
+struct Choices {
+    unsigned char rows[252]; // bit 6 represents any lower row
+    unsigned char keep[2][462]; // bit 0 = current value, bit j+1 = parent j
+};
+mpz_class ways[64][10][64];
+Choices allowed[64][10][64];
+int scaleBy[462];
+int threshold;
+
+void primary(int a,int l,int u){
+    Choices &policy=allowed[a][l][u];
+    mpz_class w[462];
+    bool live=u<63 && u+5*([&]{
+        int sum=0;
+        for(int j=0;j<6;j++)if(a>>j&1)sum+=j+1;
+        return sum;
+    }())>=63;
+    for(int i=0;i<252;i++){
+        int forced=0;
+        if(live && threshold)
+            for(int j=0;j<6;j++)if((a>>j&1) && d[i][j]>=threshold)forced|=1<<j;
+        int options=forced?forced:((live && threshold && l)?64:(a|(l?64:0)));
+        int mask=0;
+        auto &best=w[i+210];
+        for(int x=options;x;x&=x-1){
+            int j=__builtin_ctz(x);
+            const auto &v=j==6?ways[a][l-1][u]:ways[a^(1<<j)][l][min(63,u+s[j][i])];
+            if(!mask || v>best){best=v;mask=1<<j;}
+            else if(v==best)mask|=1<<j;
+        }
+        policy.rows[i]=mask;
+    }
+    for(int r=0;r<3;r++){
+        for(int t=209;t>=0;t--){
+            int k=ord[t];
+            w[k]=0;
+            for(int child:down[k])w[k]+=w[child];
+        }
+        if(r==2)break;
+        for(int k=1;k<462;k++)w[k]*=scaleBy[k];
+        for(int t=1;t<462;t++){
+            int k=ord[t],mask=1;
+            for(int j=0;j<nn[k];j++){
+                auto &v=w[up[k][j]];
+                if(v>w[k]){w[k]=v;mask=2<<j;}
+                else if(v==w[k])mask|=2<<j;
+            }
+            policy.keep[r][k]=mask;
+        }
+    }
+    ways[a][l][u]=w[0];
+}
+
+struct EV {
+    double lower,upper,bonus;
+    EV &operator+=(const EV &x){
+        lower+=x.lower;upper+=x.upper;bonus+=x.bonus;return *this;
+    }
+};
+EV ev[M][64];
+enum Goal { LOWER, POINTS, STANDARD };
+template<Goal G> inline bool better(EV v,EV best){
+    if constexpr(G==LOWER){
+        if(abs(v.lower-best.lower)>1e-10)return v.lower>best.lower;
+        return v.upper>best.upper;
+    }
+    return v.upper+v.lower+50*v.bonus>best.upper+best.lower+50*best.bonus;
+}
+
+template<Goal G> void secondary(int b,int u){
+    EV w[462];
+    const auto &policy=allowed[b&63][__builtin_popcount(b>>6)][u];
+    for(int i=0;i<252;i++){
+        int mask=policy.rows[i];
+        int options=G==STANDARD?b:((mask&63)|((mask&64)?(b&~63):0));
+        EV best={-1e5,0,0};
+        for(int x=options;x;x&=x-1){
+            int j=__builtin_ctz(x),q=s[j][i];
+            EV v=ev[b^(1<<j)][min(63,u+(j<6?q:0))];
+            if(j<6)v.upper+=q;
+            else v.lower+=q;
+            if(better<G>(v,best))best=v;
+        }
+        w[i+210]=best;
+    }
+    for(int r=0;r<3;r++){
+        for(int t=209;t>=0;t--){
+            int k=ord[t];
+            EV sum={};
+            for(int child:down[k])sum+=w[child];
+            w[k]={sum.lower/6,sum.upper/6,sum.bonus/6};
+        }
+        if(r==2)break;
+        for(int t=1;t<462;t++){
+            int k=ord[t],mask=G==STANDARD?127:policy.keep[r][k];
+            EV best=(mask&1)?w[k]:EV{-1e5,0,0};
+            for(int j=0;j<nn[k];j++)if(mask&(2<<j)){
+                EV v=w[up[k][j]];
+                if(better<G>(v,best))best=v;
+            }
+            w[k]=best;
+        }
+    }
+    ev[b][u]=w[0];
+}
+template<Goal G> void run(double expected){
+    for(int n=1;n<=15;n++){
+#pragma omp parallel for schedule(dynamic,8)
+        for(int b=1;b<M;b++)if(__builtin_popcount(b)==n)
+            for(auto x=ok[b];x;x&=x-1)secondary<G>(b,__builtin_ctzll(x));
+    }
+    auto v=ev[M-1][0];
+    if(G!=STANDARD && abs(v.bonus-expected)>1e-10)abort();
+    if(G==STANDARD && abs(v.upper+v.lower+50*v.bonus-248.4399894)>1e-6)abort();
+    cout<<threshold<<","<<(G==STANDARD?"standard":G==LOWER?"lower":"points")
+        <<","<<v.bonus<<","<<v.upper<<","<<v.lower<<","<<50*v.bonus
+        <<","<<v.upper+v.lower+50*v.bonus<<endl;
+}
+int main(){
+    setup();
+    ways[0][0][63]=1;
+    ev[0][63].bonus=1;
+    for(int k=0;k<462;k++){
+        int n=k>=210?5:accumulate(h[k].begin(),h[k].end(),0);
+        scaleBy[k]=1;
+        while(n--)scaleBy[k]*=6;
+    }
+    cout<<setprecision(12)<<"threshold,secondary,p_bonus,upper,lower,bonus,total"<<endl;
+    mpz_class denom;
+    mpz_ui_pow_ui(denom.get_mpz_t(),6,225);
+    for(int mode:{0,1,3}){
+        threshold=mode;
+        for(int n=1;n<=15;n++){
+#pragma omp parallel for schedule(dynamic,1)
+            for(int a=0;a<64;a++){
+                int l=n-__builtin_popcount(a);
+                if(l>=0 && l<=9)for(auto x=ok[a|(M-64)];x;x&=x-1)
+                    primary(a,l,__builtin_ctzll(x));
+            }
+        }
+        double p=ways[63][9][0].get_d()/denom.get_d();
+        cerr<<"threshold "<<mode<<" optimum "<<setprecision(13)<<p<<endl;
+        run<LOWER>(p);
+        if(mode==0)run<POINTS>(p);
+    }
+    threshold=0;
+    run<STANDARD>(0);
+}

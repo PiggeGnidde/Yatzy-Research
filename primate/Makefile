@@ -22,3 +22,6 @@ recovery: prim3 recover3
 .PHONY: recovery
 visits3: lik.cpp model.hpp game.hpp
 	$(CXX) $(CXXFLAGS) -ffast-math -DPAR_POLICY -DVISITS $< -o $@
+
+priority: priority.cpp game.hpp
+	$(CXX) $(CXXFLAGS) $< -lgmpxx -lgmp -o $@
