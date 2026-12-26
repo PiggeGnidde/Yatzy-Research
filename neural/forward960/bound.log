@@ -1,0 +1,8 @@
+rolls_left 2 leaf_cost 1024672 max_leaves 960 bound 990158788
+rolls_left 1 leaf_cost 251625 max_leaves 1682 bound 429706918
+rolls_left 0 leaf_cost 251625 max_leaves 0 bound 251640
+sample 36 rolls_left 1 bound 244870810
+sample 36 rolls_left 2 bound 991634212
+sample 216 rolls_left 1 bound 972682408
+sample 216 rolls_left 2 bound 990124648
+scan 773078 write 251640 front 6436274 extra 37394
