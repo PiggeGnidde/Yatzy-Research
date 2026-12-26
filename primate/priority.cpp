@@ -13,6 +13,10 @@ Choices allowed[64][10][64];
 int scaleBy[462];
 int threshold;
 int subjectiveY=50;
+#ifdef V8
+double scratch=0;
+bool immediate=false;
+#endif
 
 void primary(int a,int l,int u){
     Choices &policy=allowed[a][l][u];
@@ -96,6 +100,16 @@ template<Goal G> void secondary(int b,int u){
             EV v=ev[b^(1<<j)][min(63,u+(j<6?q:0))];
             if(j<6)v.upper+=q;
             else v.lower+=(j==14 && q ? subjectiveY : q);
+#ifdef V8
+            if(!q)v.lower-=scratch;
+#ifdef OPEN8
+            if(G==STANDARD && b==M-1){
+                for(int face=0;face<6;face++)
+                    for(int t=0;t<d[i][face];t++)cerr<<face+1;
+                cerr<<","<<j<<","<<q<<","<<setprecision(13)<<v.upper+v.lower+50*v.bonus<<'\n';
+            }
+#endif
+#endif
             if(better<G>(v,best)){
                 best=v;
 #ifdef SAVE_POLICY
@@ -103,6 +117,19 @@ template<Goal G> void secondary(int b,int u){
 #endif
             }
         }
+#ifdef V8
+        // Short-sighted version changes only the recorded scoring action.
+        if(immediate && scratch>0){
+            best={-1e5,0,0};
+            for(int x=options;x;x&=x-1){
+                int j=__builtin_ctz(x),q=s[j][i];
+                EV v=ev[b^(1<<j)][min(63,u+(j<6?q:0))];
+                if(j<6)v.upper+=q;
+                else v.lower+=(j==14 && q ? subjectiveY : q);
+                if(better<G>(v,best))best=v;
+            }
+        }
+#endif
         w[i+210]=best;
     }
     for(int r=0;r<3;r++){
@@ -153,18 +180,35 @@ template<Goal G> void run(double expected){
 #endif
     auto v=ev[M-1][0];
     if(G!=STANDARD && abs(v.bonus-expected)>1e-10)abort();
-    if(G==STANDARD && subjectiveY==50 && abs(v.upper+v.lower+50*v.bonus-248.4399894)>1e-6)abort();
+    if(G==STANDARD && subjectiveY==50 &&
+#ifdef V8
+       (scratch==0 || immediate) &&
+#endif
+       abs(v.upper+v.lower+50*v.bonus-248.4399894)>1e-6)abort();
     cout<<threshold<<","<<(G==STANDARD?"standard":G==LOWER?"lower":"points")
         <<","<<v.bonus<<","<<v.upper<<","<<v.lower<<","<<50*v.bonus
         <<","<<v.upper+v.lower+50*v.bonus<<endl;
 }
 int main(int argc,char **argv){
 #ifdef V7
+#ifdef V8
+    if(argc!=5)return 1;
+    scratch=stod(argv[3]);
+    immediate=stoi(argv[4])!=0;
+    if(!isfinite(scratch)||scratch<0||scratch>1000)return 2;
+#else
     if(argc!=3)return 1;
+#endif
     subjectiveY=stoi(argv[1]);
     if(subjectiveY<1 || subjectiveY>10000)return 2;
 #endif
     setup();
+#ifdef OPEN8
+    ev[0][63].bonus=1;
+    cerr<<"hand,row,points,utility\n";
+    run<STANDARD>(0);
+    return 0;
+#endif
 #ifdef SAVE_POLICY
 #ifdef V7
     cache.open(argv[2],ios::binary);

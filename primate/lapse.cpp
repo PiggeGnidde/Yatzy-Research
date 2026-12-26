@@ -141,6 +141,7 @@ void run(const vector<Point>& grid){
     }
 }
 }
+#ifndef SWITCH8
 int main(int argc,char **argv){
     if(argc!=2)return 1;
     lapse::prepare();
@@ -162,3 +163,4 @@ int main(int argc,char **argv){
     cout<<setprecision(16);
     lapse::run(grid);
 }
+#endif

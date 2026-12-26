@@ -21,9 +21,9 @@ void dice(){
     }
 }
 void simulate6(double a,double beta,double eps,int N){
-    long long rows[15]={};
+    long long rows[15]={},zeros[15]={},opening=0;
     long long total=0,squares=0,bonus=0,yatzy=0,chance=0;
-#pragma omp parallel reduction(+:total,squares,bonus,yatzy,chance,rows[:15])
+#pragma omp parallel reduction(+:total,squares,bonus,yatzy,chance,rows[:15],zeros[:15],opening)
     {
         mt19937 gen(78291+omp_get_thread_num());
         auto sample=[&](size_t n){return (gen()*uint64_t(n))>>32;};
@@ -54,6 +54,9 @@ void simulate6(double a,double beta,double eps,int N){
                 int q=s[j][i];
                 score+=q;
                 rows[j]+=q;
+#ifdef V8
+                if(!q){zeros[j]++;opening+=(b==M-1);}
+#endif
                 if(j<6)u=min(63,u+q);
                 if(j==14 && q)yatzy++;
                 if(j==13)chance+=q;
@@ -69,6 +72,10 @@ void simulate6(double a,double beta,double eps,int N){
         <<" "<<double(bonus)/N<<" "<<double(yatzy)/N<<" "<<double(chance)/N;
 #ifdef V7
     for(auto x:rows)cout<<" "<<double(x)/N;
+#ifdef V8
+    for(auto x:zeros)cout<<" "<<double(x)/N;
+    cout<<" "<<double(opening)/N;
+#endif
 #endif
     cout<<endl;
 }
@@ -80,6 +87,10 @@ int main(int argc,char **argv){
     cout<<setprecision(8)<<"alpha beta epsilon mean sd pBonus pYatzy meanChance";
 #ifdef V7
     cout<<" ones twos threes fours fives sixes pair twoPairs trips quads small large house chance yatzy";
+#endif
+#ifdef V8
+    for(int j=0;j<15;j++)cout<<" zero"<<j;
+    cout<<" openingZero";
 #endif
     cout<<endl;
     while(cin>>a>>b>>e){

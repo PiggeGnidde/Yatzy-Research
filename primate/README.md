@@ -161,3 +161,28 @@ The discrete search scores 583 mixtures per utility. Each candidate uses the V6 
 * pairs7.py counts pairs of Yatzy hits on each training sheet. It permutes each player's hits across their own sheets, holding participation fixed. The upper tail measures clustering under exchangeability. Timing and causal responses to opponents cannot be identified from final scores.
 
 Keep inputs, caches, intermediate probabilities and fitted results private.
+
+## V8 — aversion to scoring a zero
+
+A score of zero on any row, including the upper section, incurs a subjective cost c. Planned aversion subtracts c from utility throughout the Bellman recursion, influencing holds, stopping and row selection. Immediate aversion changes only the scoring choice. Holds and continuation values still use zero cost. The bonus-first objective retains strict priority. Actual points always follow ordinary scoring. A positive entry remains legal even if it is worth less than c.
+
+The conditional experiment fixes Y=200 (pooled V7 choice) and beta=0. Only alpha and epsilon are refit at each point. At alpha=0 the beta placeholder has no effect. This isolates the scratch-cost comparison within the A/B family. Player CV refits the free parameters in each split, conditional on the preselected Y and model family. This is exploratory since those choices use the source data. The two variants use different cost grids.
+
+Use a completed private V7 output directory with grid, raw200, cards, folds and 200.zst. Allow 12 GB extra local disk space. Use fresh output directories to avoid mixing experiments.
+
+```sh
+make -j2 v8
+base=/path/to/v7-output
+d=/path/to/new-v8-output
+bash run8.sh "$base" "$d" 200_2_0 200_5_0 200_10_0 200_20_0 200_2_1 200_5_1
+OPENBLAS_NUM_THREADS=1 python3 report8.py "$base" "$d" 200
+OMP_NUM_THREADS=4 python3 sim8.py "$base" "$d" 200
+./opening8 50 unused 0 0 2>"$d/open50.csv"
+./opening8 200 unused 5 0 2>"$d/open200_5_0.csv"
+```
+
+Tags encode integer Y, positive integer cost and immediate flag (0 planned, 1 immediate). Opening CSV on stderr enumerates all 252 final hands and 15 row choices in the first turn under the score-based policy A, with zero-based row IDs. The last column is decision utility. At Y=50 and cost=0 this is expected final score. Do not treat the hands as equiprobable. The cache builder's utility diagnostics for the immediate model use the original planning policy.
+
+In fits200.csv, fixed holds cost and type constant. Planned and instant select a cost separately, including zero. Free selects both. In each case held200.csv records the choices made without each player. Transfer200.csv evaluates each pooled choice on external sheets. Simulations sample the pooled fits at each fixed setting with common random numbers. openingZero is the probability of a zero on the first turn. Final cards alone cannot verify timing or mental motives.
+
+To audit where avoided zeros go, decompress a baseline cache and an immediate-cost cache with identical Y to two separate files. Run `./switch8 baseline.bin immediate.bin 0.15 0 0.006 >switch.csv`. The last three arguments are alpha, beta and epsilon. The program checks identical holding rules on the opening turn and integrates over all dice rolls with matched policy draws. Each output row gives the unconditional probability of an opening switch from a zero to a positive score, for one hand and policy component. Group by the after column and normalize by total switched probability for destination shares.
