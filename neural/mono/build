@@ -1,0 +1,2 @@
+g++ -std=c++17 -O3 -march=native -mprefer-vector-width=512 -fno-math-errno -ffp-contract=off -fopenmp "$1.cpp" -o "$1"
+
