@@ -1,0 +1,79 @@
+// Posterior-free predictive check. Use weights fixed by the training sample.
+#define SURFACE
+#include "mixture.cpp"
+vector<int> rolls6[210],holds6[252];
+void dice(){
+    int fac[]={1,1,2,6,24,120};
+    for(int i=0;i<252;i++){
+        for(int k=0;k<210;k++){
+            int n=0,f=1;
+            for(int j=0;j<6;j++){
+                int r=d[i][j]-h[k][j];
+                if(r<0){n=-1;break;}
+                n+=r;
+                f*=fac[r];
+            }
+            if(n<0)continue;
+            for(int r=fac[n]/f;r;r--)rolls6[k].push_back(i);
+            holds6[i].push_back(k);
+        }
+        holds6[i].push_back(210);
+    }
+}
+void simulate6(double a,double beta,double eps,int N){
+    long long total=0,squares=0,bonus=0,yatzy=0,chance=0;
+#pragma omp parallel reduction(+:total,squares,bonus,yatzy,chance)
+    {
+        mt19937 gen(78291+omp_get_thread_num());
+        auto sample=[&](size_t n){return (gen()*uint64_t(n))>>32;};
+        auto draw=[&](){
+            double r=gen()*0x1p-32;
+            if(r<eps)return -1;
+            if(r<eps+(1-eps)*(1-a))return 3;
+            return r<1-(1-eps)*a*beta?1:2;
+        };
+#pragma omp for schedule(static)
+        for(int n=0;n<N;n++){
+            int b=M-1,u=0,score=0;
+            while(b){
+                int k=0,i=0;
+                for(int r=2;r>=0;r--){
+                    i=rolls6[k][sample(rolls6[k].size())];
+                    if(!r)break;
+                    int z=draw();
+                    k=z<0?holds6[i][sample(holds6[i].size())]:policy(z,b,u).act[r][i];
+                    if(k==210)break;
+                }
+                int z=draw(),j;
+                if(z<0){
+                    int x=b;
+                    for(int t=sample(__builtin_popcount(b));t;t--)x&=x-1;
+                    j=__builtin_ctz(x);
+                }else j=policy(z,b,u).act[0][i];
+                int q=s[j][i];
+                score+=q;
+                if(j<6)u=min(63,u+q);
+                if(j==14 && q)yatzy++;
+                if(j==13)chance+=q;
+                b^=1<<j;
+            }
+            if(u==63){score+=50;bonus++;}
+            total+=score;
+            squares+=score*score;
+        }
+    }
+    double mu=double(total)/N;
+    cout<<a<<" "<<beta<<" "<<eps<<" "<<mu<<" "<<sqrt(double(squares)/N-mu*mu)
+        <<" "<<double(bonus)/N<<" "<<double(yatzy)/N<<" "<<double(chance)/N<<endl;
+}
+int main(int argc,char **argv){
+    initCache();
+    dice();
+    int N=argc==2?stoi(argv[1]):200000;
+    double a,b,e;
+    cout<<setprecision(8)<<"alpha beta epsilon mean sd pBonus pYatzy meanChance"<<endl;
+    while(cin>>a>>b>>e){
+        if(min({a,b,e})<0||max({a,b,e})>1||N<=0)return 1;
+        simulate6(a,b,e,N);
+    }
+}

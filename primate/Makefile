@@ -37,3 +37,10 @@ surface5: surface5.cpp mixture.cpp game.hpp
 v5: policy.bin mixture surface5
 .PHONY: v5
 .DELETE_ON_ERROR:
+
+lapse: lapse.cpp mixture.cpp game.hpp
+	$(CXX) $(CXXFLAGS) lapse.cpp -o $@
+sim6: sim6.cpp mixture.cpp game.hpp
+	$(CXX) $(CXXFLAGS) sim6.cpp -o $@
+v6: policy.bin lapse sim6
+.PHONY: v6

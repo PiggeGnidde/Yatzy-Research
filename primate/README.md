@@ -121,3 +121,22 @@ python3 report5.py /tmp/localfit /path/to/folds.txt
 The cache stores two hold choices and one row choice per hand and state. For a fixed final card and remaining mask, the upper subtotal is known. The probability of recording a particular row and score in that state is a cubic in the weights. Its terms correspond to first hold, second hold and row selection. For an early stop the unused second choice sums to one. The mask recursion sums over all compatible row orders. Per-game mixtures instead combine the three pure card probabilities directly.
 
 fit5.py writes two files with suffixes 0 (B) and 1 (B_lower). The first two columns are the B and C weights, followed by card probabilities. report5.py fits per-game weights continuously, then reports grid diagnostics, decision-level fits and the A/C restriction. Full-data decision estimates use local refinement. Cross-validation excludes the refinement and uses the fixed grid, with 0.025 spacing inside and 0.002 on A/B and A/C. Bootstrap summaries use 5000 independent-card resamples. They can understate uncertainty with repeated players. A likelihood drop of 1.92 is descriptive here. Boundaries, deterministic tie choices and small samples can invalidate asymptotic interpretations. Zero probability for a card rules out that pure policy for that observation under these assumptions.
+
+## V6. Distinguishing bonus preference from lapses
+
+At each hold or row choice, an independent lapse with probability epsilon selects uniformly from distinct legal holds (including stop) or uniformly from all open rows, respectively. A lapse may still pick the optimal move. Otherwise choose a policy from V5 with weights (1-alpha, alpha*(1-beta), alpha*beta) on A, B and C. Thus alpha is the conditional preference for bonus-first policies, beta selects the stricter three-matching-dice rule within them. Beta is meaningless when alpha is zero. This is a behavioral approximation. A high fitted epsilon can reflect missing systematic strategies, different rules or recording errors.
+
+The forward turn kernel adds the uniform choice as a fourth policy and groups the 64 possible policy sequences into 20 cubic monomials. The mask recursion marginalizes unseen orders as in V5. For positive epsilon all individually legal cards have positive probability. The simulator samples the same model independently of the likelihood calculation.
+
+Run from this directory on a machine capable of building V5. The training label file has two integer columns per card, player ID and sheet ID. Use positive player IDs for at least two training players. Assign zero to all external test cards. Cards on the same game sheet should share a sheet ID. Rows must be aligned with the 15-score input file. Keep private input files and intermediate likelihoods outside the repo.
+
+```sh
+make -j2 v6
+bash run6.sh /path/to/cards.txt /path/to/folds.txt /tmp/new-private-directory
+# Simulate 200000 games per parameter triple, columns alpha beta epsilon
+printf '0 1 0\n0.3 0.1 0.02\n' | OMP_NUM_THREADS=8 ./sim6 200000
+```
+
+The first pass scores 1111 candidates. The last output columns pad the batch to a multiple of eight. Each training split proposes refinements separately with cubic splines. A second dynamic-programming pass scores these proposals, and each split selects only among its own proposals and the common grid. Results are approximate maxima. Full, light (A/C), noise (A only) and AB fits all allow lapses. The target-only fit is a retrospective comparator. The transferred policy uses only the pooled training fit. The script also leaves one training player out at a time and separately checks sensitivity to individual cards outside the noiseless model's support.
+
+The bootstrap resamples sheets 3000 times on the original grid. It cannot resolve sub-grid uncertainty or correct model misspecification. Printed support limits are sampled extrema within 1.92 log units, not calibrated intervals. The fixed V5 comparator uses alpha=0.318 on the A/C edge. Always compare predicted scores and row frequencies with actual observations as well as overall log likelihood.
