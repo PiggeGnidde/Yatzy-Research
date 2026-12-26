@@ -98,3 +98,26 @@ Run `make priority && OMP_NUM_THREADS=8 ./priority` with GCC and GMP development
 2. On the full scorecard maximize expected lower points among those actions, breaking remaining ties by upper points (lower). Alternatively maximize expected total points under the same primary restriction (points). The standard control optimizes expected points directly. These expectations use doubles and the lower objective uses a 1e-10 tie tolerance.
 
 Threshold 0 allows free placement. For thresholds 1 and 3, while the bonus is still attainable and undecided, a final hand must go to an open upper row with at least that many matching dice if one exists. Otherwise use a lower row if available. Rerolls remain optional and are optimized under this rule. Once the bonus is secured or impossible, placement is free. The lower column excludes the bonus. The program checks that the full recursion reproduces the primary probability and the standard control reproduces the reference mean.
+
+## V5. Mixtures of deterministic policies
+
+A optimizes points. B maximizes bonus probability, then points. B_lower replaces the second objective with lower-section points. C uses the threshold 3 rule above. Ties follow the enumeration order in priority.cpp. These policies are frozen before mixing. Within a game, sample a policy independently at each hold decision and at row selection. Holding all dice stops the turn and still triggers a separate row choice. The alternative model samples once per game.
+
+For A, B and C the weights are (1-alpha, alpha*(1-beta), alpha*beta). Replacing B with B_lower gives the second family. The A/C edge sets beta=1. Beta is undefined when alpha=0. Policy weights do not measure error rates since different policies frequently recommend the same action.
+
+[Reference surface](surface5.csv) gives expected points and bonus probability from full-state backward evaluation. The input [weights](weights5.txt) uses groups of eight rows with columns A, B, C, B_lower. Compare an equal A/C decision mix (231.56 points) with randomly choosing A or C once at the start (234.63 points). The difference reflects the states reached after switching. The cache uses 4.33 GB of disk and the evaluation expects a 64-bit Linux system with ample RAM, GCC, GMP, OpenMP, NumPy and SciPy. Rebuild the cache if the solver or rules change.
+
+```sh
+export OMP_NUM_THREADS=8 OMP_STACKSIZE=8M OPENBLAS_NUM_THREADS=1
+make -j2 v5
+./surface5 < weights5.txt
+# Use local 15-column cards, one row per game. Keep outputs private.
+python3 fit5.py /path/to/cards.txt /tmp/localfit
+python3 report5.py /tmp/localfit
+# Optional grouped holdout, one label per card
+python3 report5.py /tmp/localfit /path/to/folds.txt
+```
+
+The cache stores two hold choices and one row choice per hand and state. For a fixed final card and remaining mask, the upper subtotal is known. The probability of recording a particular row and score in that state is a cubic in the weights. Its terms correspond to first hold, second hold and row selection. For an early stop the unused second choice sums to one. The mask recursion sums over all compatible row orders. Per-game mixtures instead combine the three pure card probabilities directly.
+
+fit5.py writes two files with suffixes 0 (B) and 1 (B_lower). The first two columns are the B and C weights, followed by card probabilities. report5.py fits per-game weights continuously, then reports grid diagnostics, decision-level fits and the A/C restriction. Full-data decision estimates use local refinement. Cross-validation excludes the refinement and uses the fixed grid, with 0.025 spacing inside and 0.002 on A/B and A/C. Bootstrap summaries use 5000 independent-card resamples. They can understate uncertainty with repeated players. A likelihood drop of 1.92 is descriptive here. Boundaries, deterministic tie choices and small samples can invalidate asymptotic interpretations. Zero probability for a card rules out that pure policy for that observation under these assumptions.

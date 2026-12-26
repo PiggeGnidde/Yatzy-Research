@@ -25,3 +25,15 @@ visits3: lik.cpp model.hpp game.hpp
 
 priority: priority.cpp game.hpp
 	$(CXX) $(CXXFLAGS) $< -lgmpxx -lgmp -o $@
+
+policies: priority.cpp game.hpp
+	$(CXX) $(CXXFLAGS) -DSAVE_POLICY priority.cpp -lgmpxx -lgmp -o $@
+policy.bin: policies
+	./policies
+mixture: mixture.cpp game.hpp
+	$(CXX) $(CXXFLAGS) mixture.cpp -o $@
+surface5: surface5.cpp mixture.cpp game.hpp
+	$(CXX) $(CXXFLAGS) surface5.cpp -o $@
+v5: policy.bin mixture surface5
+.PHONY: v5
+.DELETE_ON_ERROR:

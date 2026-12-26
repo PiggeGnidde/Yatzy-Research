@@ -73,8 +73,18 @@ template<Goal G> inline bool better(EV v,EV best){
     return v.upper+v.lower+50*v.bonus>best.upper+best.lower+50*best.bonus;
 }
 
+#ifdef SAVE_POLICY
+struct Policy {unsigned char act[3][252];};
+Policy *record[M][64];
+ofstream cache;
+#endif
+
 template<Goal G> void secondary(int b,int u){
     EV w[462];
+#ifdef SAVE_POLICY
+    int choice[462];
+    auto &actions=*record[b][u];
+#endif
     const auto &policy=allowed[b&63][__builtin_popcount(b>>6)][u];
     for(int i=0;i<252;i++){
         int mask=policy.rows[i];
@@ -85,7 +95,12 @@ template<Goal G> void secondary(int b,int u){
             EV v=ev[b^(1<<j)][min(63,u+(j<6?q:0))];
             if(j<6)v.upper+=q;
             else v.lower+=q;
-            if(better<G>(v,best))best=v;
+            if(better<G>(v,best)){
+                best=v;
+#ifdef SAVE_POLICY
+                actions.act[0][i]=j;
+#endif
+            }
         }
         w[i+210]=best;
     }
@@ -97,14 +112,28 @@ template<Goal G> void secondary(int b,int u){
             w[k]={sum.lower/6,sum.upper/6,sum.bonus/6};
         }
         if(r==2)break;
+#ifdef SAVE_POLICY
+        choice[0]=0;
+#endif
         for(int t=1;t<462;t++){
             int k=ord[t],mask=G==STANDARD?127:policy.keep[r][k];
+#ifdef SAVE_POLICY
+            choice[k]=min(k,210);
+#endif
             EV best=(mask&1)?w[k]:EV{-1e5,0,0};
             for(int j=0;j<nn[k];j++)if(mask&(2<<j)){
                 EV v=w[up[k][j]];
-                if(better<G>(v,best))best=v;
+                if(better<G>(v,best)){
+                    best=v;
+#ifdef SAVE_POLICY
+                    choice[k]=choice[up[k][j]];
+#endif
+                }
             }
             w[k]=best;
+#ifdef SAVE_POLICY
+            if(k>=210)actions.act[r+1][k-210]=choice[k];
+#endif
         }
     }
     ev[b][u]=w[0];
@@ -115,6 +144,12 @@ template<Goal G> void run(double expected){
         for(int b=1;b<M;b++)if(__builtin_popcount(b)==n)
             for(auto x=ok[b];x;x&=x-1)secondary<G>(b,__builtin_ctzll(x));
     }
+#ifdef SAVE_POLICY
+    for(int b=1;b<M;b++)for(auto x=ok[b];x;x&=x-1)
+        cache.write((char*)record[b][__builtin_ctzll(x)],sizeof(Policy));
+    cache.flush();
+    if(!cache)throw runtime_error("policy write failed");
+#endif
     auto v=ev[M-1][0];
     if(G!=STANDARD && abs(v.bonus-expected)>1e-10)abort();
     if(G==STANDARD && abs(v.upper+v.lower+50*v.bonus-248.4399894)>1e-6)abort();
@@ -124,6 +159,11 @@ template<Goal G> void run(double expected){
 }
 int main(){
     setup();
+#ifdef SAVE_POLICY
+    cache.open("policy.bin",ios::binary);
+    for(int b=1;b<M;b++)for(auto x=ok[b];x;x&=x-1)
+        record[b][__builtin_ctzll(x)]=new Policy;
+#endif
     ways[0][0][63]=1;
     ev[0][63].bonus=1;
     for(int k=0;k<462;k++){
@@ -135,6 +175,9 @@ int main(){
     mpz_class denom;
     mpz_ui_pow_ui(denom.get_mpz_t(),6,225);
     for(int mode:{0,1,3}){
+#ifdef SAVE_POLICY
+        if(mode==1)continue;
+#endif
         threshold=mode;
         for(int n=1;n<=15;n++){
 #pragma omp parallel for schedule(dynamic,1)
