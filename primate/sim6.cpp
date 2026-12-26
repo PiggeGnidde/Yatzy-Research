@@ -1,6 +1,10 @@
 // Posterior-free predictive check. Use weights fixed by the training sample.
 #define SURFACE
 #include "mixture.cpp"
+#ifdef V9
+#include "row9.hpp"
+double schedule9[15];
+#endif
 vector<int> rolls6[210],holds6[252];
 void dice(){
     int fac[]={1,1,2,6,24,120};
@@ -22,8 +26,9 @@ void dice(){
 }
 void simulate6(double a,double beta,double eps,int N){
     long long rows[15]={},zeros[15]={},opening=0;
+    long long turns[15]={},first3=0,first5=0;
     long long total=0,squares=0,bonus=0,yatzy=0,chance=0;
-#pragma omp parallel reduction(+:total,squares,bonus,yatzy,chance,rows[:15],zeros[:15],opening)
+#pragma omp parallel reduction(+:total,squares,bonus,yatzy,chance,rows[:15],zeros[:15],opening,turns[:15],first3,first5)
     {
         mt19937 gen(78291+omp_get_thread_num());
         auto sample=[&](size_t n){return (gen()*uint64_t(n))>>32;};
@@ -36,6 +41,9 @@ void simulate6(double a,double beta,double eps,int N){
 #pragma omp for schedule(static)
         for(int n=0;n<N;n++){
             int b=M-1,u=0,score=0;
+#ifdef V9
+            bool seen=false;
+#endif
             while(b){
                 int k=0,i=0;
                 for(int r=2;r>=0;r--){
@@ -51,6 +59,15 @@ void simulate6(double a,double beta,double eps,int N){
                     for(int t=sample(__builtin_popcount(b));t;t--)x&=x-1;
                     j=__builtin_ctz(x);
                 }else j=policy(z,b,u).act[0][i];
+#ifdef V9
+                int turn=15-__builtin_popcount(b);
+                if(z>=0 && !s[j][i]){
+                    auto opt=options9(z,b,u,i);
+                    if(opt.change(schedule9[turn]))j=opt.k;
+                }
+                if(!s[j][i] && !seen){ first3+=turn<3;first5+=turn<5;seen=true; }
+                turns[turn]+=!s[j][i];
+#endif
                 int q=s[j][i];
                 score+=q;
                 rows[j]+=q;
@@ -77,12 +94,16 @@ void simulate6(double a,double beta,double eps,int N){
     cout<<" "<<double(opening)/N;
 #endif
 #endif
+#ifdef V9
+    cout<<" "<<double(first3)/N<<" "<<double(first5)/N;
+    for(auto count:turns)cout<<" "<<double(count)/N;
+#endif
     cout<<endl;
 }
 int main(int argc,char **argv){
     initCache();
     dice();
-    int N=argc==2?stoi(argv[1]):200000;
+    int N=argc>=2?stoi(argv[1]):200000;
     double a,b,e;
     cout<<setprecision(8)<<"alpha beta epsilon mean sd pBonus pYatzy meanChance";
 #ifdef V7
@@ -92,8 +113,19 @@ int main(int argc,char **argv){
     for(int j=0;j<15;j++)cout<<" zero"<<j;
     cout<<" openingZero";
 #endif
+#ifdef V9
+    if(argc!=6)return 1;
+    load9(argv[2],stoi(argv[3]));
+    cout<<" first3 first5";
+    for(int t=1;t<=15;t++)cout<<" turn"<<t;
+    cout<<endl;
+    a=stod(argv[4]);b=0;e=stod(argv[5]);
+    while(cin>>schedule9[0]){
+        for(int i=1;i<15;i++)if(!(cin>>schedule9[i]))return 1;
+#else
     cout<<endl;
     while(cin>>a>>b>>e){
+#endif
         if(min({a,b,e})<0||max({a,b,e})>1||N<=0)return 1;
         simulate6(a,b,e,N);
     }

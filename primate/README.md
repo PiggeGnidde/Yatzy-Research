@@ -186,3 +186,18 @@ Tags encode integer Y, positive integer cost and immediate flag (0 planned, 1 im
 In fits200.csv, fixed holds cost and type constant. Planned and instant select a cost separately, including zero. Free selects both. In each case held200.csv records the choices made without each player. Transfer200.csv evaluates each pooled choice on external sheets. Simulations sample the pooled fits at each fixed setting with common random numbers. openingZero is the probability of a zero on the first turn. Final cards alone cannot verify timing or mental motives.
 
 To audit where avoided zeros go, decompress a baseline cache and an immediate-cost cache with identical Y to two separate files. Run `./switch8 baseline.bin immediate.bin 0.15 0 0.006 >switch.csv`. The last three arguments are alpha, beta and epsilon. The program checks identical holding rules on the opening turn and integrates over all dice rolls with matched policy draws. Each output row gives the unconditional probability of an opening switch from a zero to a positive score, for one hand and policy component. Group by the after column and normalize by total switched probability for destination shares.
+
+## V9 — does a zero sting more on turn one?
+
+Immediate V8 aversion varies with turn t as c ((15-t)/14)^gamma. The reverse control mirrors the schedule. The grid includes both directions, a constant family and zero. Only scoring decisions change. Y=200, alpha=.15, beta=0 and epsilon=.006 are fixed from earlier work. The estimand is a conditional grid maximum. No timing data enter the fit.
+
+```sh
+make -j2 v9
+bash run9.sh /path/to/v7-output /path/to/v8-output /path/to/fresh-output
+```
+
+Use a machine with about 10 GB available RAM and 6 GB free local disk. The script reuses the V7 cache, cards and folds, and checks all card probabilities against the existing V7 and V8 runs at constant costs 0, 2 and 5. The V8 directory must contain grid and both immediate raw files. Keep this output private.
+
+tables9 exports utilities for policies A and B. time9 reuses the hand distribution at each reachable state. For a selected zero only the best positive alternative can displace it as cost increases. Sort costs by turn and sum probability increments at switching points. The mask recursion sums over unobserved orders, storing only adjacent layers. Each batch supports up to 168 schedules. No reoptimization of holds occurs.
+
+scores.csv reports train, leave-one-player-out and pooled-to-external log probabilities. folds.csv and transfer.csv show detail. sheetcv.csv refits after excluding a whole sheet. The v8 row is a fixed two-point reference. All validation is exploratory because previous analyses informed parameter and grid choices. bootstrap.csv resamples complete sheets within sample 3000 times. fractionSelected reports how often the unrestricted grid winner fell in a class. A selection frequency is not a posterior probability. In pred, rows follow simulationKeys.csv and first3 / first5 mean any zero by that turn. Each row uses 300000 games with true scoring and shared seeds.

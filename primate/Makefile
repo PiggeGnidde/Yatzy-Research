@@ -64,3 +64,12 @@ switch8: switch8.cpp lapse.cpp mixture.cpp game.hpp
 	$(CXX) $(CXXFLAGS) -DV7 switch8.cpp -o $@
 v8: switch8 policies8 opening8 lapse7 sim8
 .PHONY: v8
+
+tables9: tables9.cpp priority.cpp game.hpp
+	$(CXX) $(CXXFLAGS) tables9.cpp -lgmpxx -lgmp -o $@
+time9: time9.cpp row9.hpp lapse.cpp mixture.cpp game.hpp
+	$(CXX) $(CXXFLAGS) -DV7 time9.cpp -o $@
+sim9: sim6.cpp row9.hpp mixture.cpp game.hpp
+	$(CXX) $(CXXFLAGS) -DV7 -DV8 -DV9 sim6.cpp -o $@
+v9: tables9 time9 sim9
+.PHONY: v9

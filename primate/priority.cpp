@@ -256,4 +256,5 @@ int main(int argc,char **argv){
     }
     threshold=0;
     run<STANDARD>(0);
+    return 0;
 }
