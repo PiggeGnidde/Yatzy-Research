@@ -201,3 +201,21 @@ Use a machine with about 10 GB available RAM and 6 GB free local disk. The scrip
 tables9 exports utilities for policies A and B. time9 reuses the hand distribution at each reachable state. For a selected zero only the best positive alternative can displace it as cost increases. Sort costs by turn and sum probability increments at switching points. The mask recursion sums over unobserved orders, storing only adjacent layers. Each batch supports up to 168 schedules. No reoptimization of holds occurs.
 
 scores.csv reports train, leave-one-player-out and pooled-to-external log probabilities. folds.csv and transfer.csv show detail. sheetcv.csv refits after excluding a whole sheet. The v8 row is a fixed two-point reference. All validation is exploratory because previous analyses informed parameter and grid choices. bootstrap.csv resamples complete sheets within sample 3000 times. fractionSelected reports how often the unrestricted grid winner fell in a class. A selection frequency is not a posterior probability. In pred, rows follow simulationKeys.csv and first3 / first5 mean any zero by that turn. Each row uses 300000 games with true scoring and shared seeds.
+
+## V10 — hierarchical player profiles
+
+Use the same anonymized 15-column cards and two-column fold labels as V7, with training IDs 1–4 and target ID 0. Keep inputs and outputs outside the repository. Allow at least 14 GB of disk, 10 GB of memory for a few hundred cards, GCC with vector extensions, numpy, scipy and pandas.
+
+```sh
+make -j2 v10
+bash run10.sh /path/to/cards /path/to/folds /path/to/new-output
+```
+
+The grid combines three Yatzy utilities (100, 200, 300), four bonus-first weights (0, .15, .30, .45), four lapse rates (.001, .003, .006, .02) and 41 immediate scratch schedules. Beta is fixed at zero. Time10 shares roll kernels across eight weight combinations, accumulates transition probabilities in double precision and uses float32 in the mask recursion. The run script checks one lane against the double-precision V9 calculation. At 41 schedules each live layer uses about 8 KiB per mask per card at peak across both layers together (roughly 4.6 GB for 267 cards).
+
+Four independent blocks (Y, schedule, alpha, epsilon) each have a latent population centre drawn from a discrete base distribution. With probability rho for a block a player copies that component. Otherwise the player redraws from its base distribution. Conditional on the centres and sharing probabilities, the player draws are independent. Each player keeps a single profile across cards. Each rho has a uniform prior on [0,1]. Three-point Gauss–Legendre quadrature per block integrates the polynomial likelihood exactly for four players and one prospective new player, up to numerical precision. The kernel is reversible with respect to the base distribution. The pooled and independent references fix every rho at 1 and 0 respectively. A separate empirical Bayes check maximizes marginal likelihood on a grid for one common rho.
+
+* joint uses uniform mass per candidate within each block. locked fixes the V9 nuisance values. constant allows only time-invariant costs. skeptical gives equal mass to zero, constant positive, and declining families. All scenarios use the same cards.
+* ml.csv reports point estimates. posterior.csv and summary.csv distinguish the shared centre, a new player, P1–P4 hierarchical fits and I1–I4 independent fits. Quantiles concern opening cost. A posterior mean trajectory averages curves pointwise. It need not equal a curve evaluated at mean parameters.
+* cv.csv scores entire held-out sheets and entire held-out players using log evidence differences. EB reselects its common rho on each training fold. transfer.csv sums one-card predictive log probabilities without learning from target cards. Repeated external players are not treated as identifiable in that diagnostic.
+* predictions.csv averages 4000 simulations per grid point with posterior weights and common seeds. first3 and first5 count games with any zero by that turn. Only final cards inform the fit. Prior and grid choices were informed by earlier exploration, so validation is exploratory. Small numbers of players limit population inference.

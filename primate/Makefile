@@ -73,3 +73,8 @@ sim9: sim6.cpp row9.hpp mixture.cpp game.hpp
 	$(CXX) $(CXXFLAGS) -DV7 -DV8 -DV9 sim6.cpp -o $@
 v9: tables9 time9 sim9
 .PHONY: v9
+
+time10: time10.cpp row9.hpp lapse.cpp mixture.cpp game.hpp
+	$(CXX) $(CXXFLAGS) -DV7 time10.cpp -o $@
+v10: v9 time10
+.PHONY: v10
