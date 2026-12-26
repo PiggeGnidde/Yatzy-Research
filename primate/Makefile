@@ -44,3 +44,12 @@ sim6: sim6.cpp mixture.cpp game.hpp
 	$(CXX) $(CXXFLAGS) sim6.cpp -o $@
 v6: policy.bin lapse sim6
 .PHONY: v6
+
+policies7: priority.cpp game.hpp
+	$(CXX) $(CXXFLAGS) -DV7 -DSAVE_POLICY priority.cpp -lgmpxx -lgmp -o $@
+lapse7: lapse.cpp mixture.cpp game.hpp
+	$(CXX) $(CXXFLAGS) -DV7 lapse.cpp -o $@
+sim7: sim6.cpp mixture.cpp game.hpp
+	$(CXX) $(CXXFLAGS) -DV7 sim6.cpp -o $@
+v7: policy.bin policies7 lapse7 sim7
+.PHONY: v7

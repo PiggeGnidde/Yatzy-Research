@@ -10,7 +10,11 @@ Policy &policy(int k,int b,int u){return cache[k*states+idx[b][u]];}
 void initCache(){
     setup();
     for(int b=1;b<M;b++)for(auto x=ok[b];x;x&=x-1)idx[b][__builtin_ctzll(x)]=states++;
-    int fd=open("policy.bin",O_RDONLY);
+    const char *name="policy.bin";
+#ifdef V7
+    if(getenv("YATZY_CACHE"))name=getenv("YATZY_CACHE");
+#endif
+    int fd=open(name,O_RDONLY);
     size_t bytes=4ull*states*sizeof(Policy);
     if(fd<0||lseek(fd,0,SEEK_END)!=(off_t)bytes)throw runtime_error("Regenerate policy.bin");
     cache=(Policy*)mmap(nullptr,bytes,PROT_READ,MAP_PRIVATE,fd,0);

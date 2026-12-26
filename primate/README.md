@@ -140,3 +140,24 @@ printf '0 1 0\n0.3 0.1 0.02\n' | OMP_NUM_THREADS=8 ./sim6 200000
 The first pass scores 1111 candidates. The last output columns pad the batch to a multiple of eight. Each training split proposes refinements separately with cubic splines. A second dynamic-programming pass scores these proposals, and each split selects only among its own proposals and the common grid. Results are approximate maxima. Full, light (A/C), noise (A only) and AB fits all allow lapses. The target-only fit is a retrospective comparator. The transferred policy uses only the pooled training fit. The script also leaves one training player out at a time and separately checks sensitivity to individual cards outside the noiseless model's support.
 
 The bootstrap resamples sheets 3000 times on the original grid. It cannot resolve sub-grid uncertainty or correct model misspecification. Printed support limits are sampled extrema within 1.92 log units, not calibrated intervals. The fixed V5 comparator uses alpha=0.318 on the A/C edge. Always compare predicted scores and row frequencies with actual observations as well as overall log likelihood.
+
+## V7 — subjective Yatzy utility
+
+Does a systematic preference for Yatzy explain part of the lapse rate? Recompute the three deterministic policies for each utility Y in {50,60,70,80,100,120,150,200,300,500}. A made Yatzy changes the lower-section objective by Y instead of 50. The primary bonus objective in B and C is unchanged. The cache builder reports utility. Card likelihoods and simulations always use the actual 50-point rule. V7 reuses the ordinary cache at 50. Other caches leave the unused first policy slot empty.
+
+Use the V6 input layout, one unique positive player label per seat on each training sheet. Install zstd in addition to the V6 dependencies. Use local disk with at least 12 GB free for caches and outputs. Run in this directory.
+
+```sh
+make -j2 v7
+bash run7.sh /path/to/cards.txt /path/to/folds.txt /path/to/new-private-directory
+```
+
+The discrete search scores 583 mixtures per utility. Each candidate uses the V6 dynamic program including all hidden turn orders. Compare V7 against the identical grid restricted to Y=50 (V6 here). The earlier refined V6 continuous approximation may differ slightly. At alpha=0 the stored beta=1 is a placeholder. A boundary fit or flat profile cannot establish a precise subjective value.
+
+* fits.csv and profile.csv report grid maxima and per-Y log likelihood gaps. Sensitivity drops training cards impossible for all noiseless Y=50 candidates. A restricted model without a feasible fit is omitted.
+* validation.csv sums log probabilities for training, leave-one-training-player-out prediction and frozen pooled prediction on target cards. Target-only fits are descriptive. No transfer labels enter training.
+* bootstrap.csv resamples complete sheets 2000 times with replacement. Percentiles summarize grid instability. The correlation row stores the bootstrap correlation in the median field. Small samples and boundary parameters call for caution.
+* Compare observed.csv to predict.csv (300000 independent games per parameter vector, true scoring). Pool predictions are also the frozen target predictions.
+* pairs7.py counts pairs of Yatzy hits on each training sheet. It permutes each player's hits across their own sheets, holding participation fixed. The upper tail measures clustering under exchangeability. Timing and causal responses to opponents cannot be identified from final scores.
+
+Keep inputs, caches, intermediate probabilities and fitted results private.

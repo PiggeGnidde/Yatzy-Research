@@ -12,6 +12,7 @@ mpz_class ways[64][10][64];
 Choices allowed[64][10][64];
 int scaleBy[462];
 int threshold;
+int subjectiveY=50;
 
 void primary(int a,int l,int u){
     Choices &policy=allowed[a][l][u];
@@ -94,7 +95,7 @@ template<Goal G> void secondary(int b,int u){
             int j=__builtin_ctz(x),q=s[j][i];
             EV v=ev[b^(1<<j)][min(63,u+(j<6?q:0))];
             if(j<6)v.upper+=q;
-            else v.lower+=q;
+            else v.lower+=(j==14 && q ? subjectiveY : q);
             if(better<G>(v,best)){
                 best=v;
 #ifdef SAVE_POLICY
@@ -152,15 +153,28 @@ template<Goal G> void run(double expected){
 #endif
     auto v=ev[M-1][0];
     if(G!=STANDARD && abs(v.bonus-expected)>1e-10)abort();
-    if(G==STANDARD && abs(v.upper+v.lower+50*v.bonus-248.4399894)>1e-6)abort();
+    if(G==STANDARD && subjectiveY==50 && abs(v.upper+v.lower+50*v.bonus-248.4399894)>1e-6)abort();
     cout<<threshold<<","<<(G==STANDARD?"standard":G==LOWER?"lower":"points")
         <<","<<v.bonus<<","<<v.upper<<","<<v.lower<<","<<50*v.bonus
         <<","<<v.upper+v.lower+50*v.bonus<<endl;
 }
-int main(){
+int main(int argc,char **argv){
+#ifdef V7
+    if(argc!=3)return 1;
+    subjectiveY=stoi(argv[1]);
+    if(subjectiveY<1 || subjectiveY>10000)return 2;
+#endif
     setup();
 #ifdef SAVE_POLICY
+#ifdef V7
+    cache.open(argv[2],ios::binary);
+    // B_lower is unused in v7. Reserve a sparse slot to preserve v5 offsets.
+    long long skip=0;
+    for(int b=1;b<M;b++)skip+=__builtin_popcountll(ok[b]);
+    cache.seekp(skip*sizeof(Policy));
+#else
     cache.open("policy.bin",ios::binary);
+#endif
     for(int b=1;b<M;b++)for(auto x=ok[b];x;x&=x-1)
         record[b][__builtin_ctzll(x)]=new Policy;
 #endif
@@ -189,7 +203,11 @@ int main(){
         }
         double p=ways[63][9][0].get_d()/denom.get_d();
         cerr<<"threshold "<<mode<<" optimum "<<setprecision(13)<<p<<endl;
+#ifdef V7
+        if(mode==3)run<LOWER>(p);
+#else
         run<LOWER>(p);
+#endif
         if(mode==0)run<POINTS>(p);
     }
     threshold=0;
