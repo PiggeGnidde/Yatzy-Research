@@ -1,0 +1,22 @@
+book16 zbound 4054050
+book16 16
+book32 zbound 3968055
+book32 31
+book64 zbound 3972150
+book64 57
+control zbound 3959865
+ignore zbound 3984435
+pair zbound 3992625
+Networks are equivalent.  Time =    12.47 sec
+Networks are equivalent.  Time =    14.01 sec
+Networks are equivalent.  Time =    14.28 sec
+Networks are equivalent.  Time =     7.97 sec
+Networks are equivalent.  Time =     5.97 sec
+Networks are equivalent.  Time =    13.31 sec
+book16 21015 302 12768 5529
+book32 21753 302 13316 5719
+book64 22259 302 13609 5932
+control 22466 302 13894 5854
+fast 22036 256 13842 5890
+ignore 22600 302 14007 5875
+pair 22475 302 13930 5827
