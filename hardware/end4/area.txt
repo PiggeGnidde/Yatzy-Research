@@ -1,0 +1,7 @@
+dbit, ice5, ice5+End4 (ROM flattened) [14316, 21828, 35919]
+SKY130 HD 82671.6 um2 (287.5 um side) 126051.7 um2 (355.0 um side) 207423.9 um2 (455.4 um side)
+28 5647.3 um2 (75.1 um side) 8610.7 um2 (92.8 um side) 14169.2 um2 (119.0 um side)
+N7 1205.2 um2 (34.7 um side) 1837.6 um2 (42.9 um side) 3023.8 um2 (55.0 um side)
+N5 707.7 um2 (26.6 um side) 1079.0 um2 (32.8 um side) 1775.5 um2 (42.1 um side)
+N3 442.3 um2 (21.0 um side) 674.4 um2 (26.0 um side) 1109.7 um2 (33.3 um side)
+N2 384.6 um2 (19.6 um side) 586.4 um2 (24.2 um side) 964.9 um2 (31.1 um side)
