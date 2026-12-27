@@ -1,0 +1,41 @@
+6. Printing statistics.
+
+=== chip ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    12452 wires
+    16047 wire bits
+      237 public wires
+     3825 public wire bits
+       10 ports
+       73 port bits
+    12464 cells
+      246   $_DFF_P_
+     8604   $_NAND_
+     3610   $_NOT_
+        4   $scopeinfo
+
+7. Executing Verilog backend.
+Dumping module `\chip'.
+
+8. Executing FLATTEN pass (flatten design).
+
+9. Executing BLIF backend.
+
+10. Executing FLATTEN pass (flatten design).
+
+11. Executing BLIF backend.
+======== ABC command line "cec gold.blif final.blif"
+Warning: Constant-0 drivers added to 229 non-driven nets in network "chip":
+$auto$maccmap.cc:114:fulladd$28287.X[7], $techmap$flatten\nn.$chip.sv:2558$shiftx$1265.$11\buffer[43:0][1], $techmap$flatten\nn.$chip.sv:2558$shiftx$1265.$11\buffer[43:0][2], $techmap$flatten\nn.$chip.sv:2558$shiftx$1265.$11\buffer[43:0][3] ...
+Warning: Constant-0 drivers added to 57 non-driven nets in network "chip":
+ctl.prior[9], enc.delta[15], enc.mom[0], ctl.prior[10] ...
+Box #0 is different in network 1 ( "$flatten\enc.$2\over36$func$chip.sv:535$35.$result[15:0]$1026[10]") and in network 2 ("$abc$64039$flatten\enc.$2\over36$func$chip.sv:535$35.$result[15:0]$1026[10]").
+Miter computation has failed.
+======== ABC command line "cec gold.blif named.blif"
+Warning: Constant-0 drivers added to 229 non-driven nets in network "chip":
+$auto$maccmap.cc:114:fulladd$28287.X[7], $techmap$flatten\nn.$chip.sv:2558$shiftx$1265.$11\buffer[43:0][1], $techmap$flatten\nn.$chip.sv:2558$shiftx$1265.$11\buffer[43:0][2], $techmap$flatten\nn.$chip.sv:2558$shiftx$1265.$11\buffer[43:0][3] ...
+Warning: Constant-0 drivers added to 57 non-driven nets in network "chip":
+ctl.prior[9], enc.delta[15], enc.mom[0], ctl.prior[10] ...
+Networks are equivalent.  Time =     5.19 sec

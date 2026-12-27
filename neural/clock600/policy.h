@@ -1,0 +1,63 @@
+#include "rule.h"
+int len[462],draws[210][216];int cap,samples,precision;
+int quant(int x){return clamp(x+32768,0,65535)>>(16-precision);}
+int lookup[216][5];
+void prepare(){
+ setup();
+ mt19937 gen(8321);
+ for(int j=0;j<462;j++)len[j]=accumulate(a[j].begin(),a[j].end(),0);
+ for(int i=0;i<216;i++){lookup[i][0]=i%6;lookup[i][1]=i/6%6;lookup[i][2]=i/36;}
+ for(int b=0;b<6;b++){
+ for(int k=2;k<5;k++){
+ int p[36];iota(p,p+36,0);shuffle(p,p+36,gen);
+ for(int j=0;j<36;j++)lookup[36*b+j][k]=p[j]%6;
+ }}
+ for(int j=0;j<210;j++)for(int t=0;t<216;t++){
+ int u=j;for(int k=0;k<5-len[j];k++)u=up[u][lookup[t][k]];draws[j][t]=u;}
+}
+struct Policy:Player{
+ bool split=false; vector<Rule> rr[3];
+ void load(string file){
+ Player::load("b4");int a,b,c;assert(sscanf(file.c_str(),"%d-%d-%d",&a,&b,&c)==3);split=a>0;
+ if(file.find(":")!=string::npos){auto fn=file.substr(file.find(":")+1);keep.load(fn);write.load(fn);}
+ int counts[]={a,b,c};string files[]={"first","both","bonus"};
+ for(int i=0;i<3;i++){ifstream f(files[i]);ifstream e(files[i]+".extra");int cnt=0;rr[i].resize(counts[i]);for(auto &r:rr[i]){auto &in=cnt++<12?f:e;in>>r.i>>r.j>>r.k>>r.op>>r.step;assert(in);}}
+ }
+ int val(int m,int r,int u){
+ int z=Player::val(m,r,u);
+ if(u>=456)return z;
+ auto x=signals(m,r,u);
+ for(int i=u>=420?2:u>=210?0:1;i<=(u>=420?2:split&&u>=210?0:1);i++)for(auto &a:rr[i])z+=32*a.step*a.hit(x);
+ return z;}
+ int v[465],stop[462],row[462],expected[462],work;
+ void reset(int m,int r){
+ fill(v,v+465,-1);fill(stop+210,stop+462,-1);work=0;
+ for(int u=m;u;u&=u-1){int i=__builtin_ctz(u);
+ for(int j=0;j<=(i<6?5:0);j++){int a=i<6?420+6*i+j:450+i;v[a]=val(m,r,a);}
+ for(int j=210;j<462;j++){int t=quant(v[ids[j][i]]+512*score[i][j]);if(t>stop[j])stop[j]=t,row[j]=i;}}
+ if(samples>0){
+ long long tmp[462];for(int j=210;j<462;j++)tmp[j]=7776LL*stop[j];
+ for(int j=209;j>=0;j--){long long z=0;for(int u:up[j])z+=tmp[u];tmp[j]=z/6;expected[j]=tmp[j]/7776;}}
+ }
+ int slow=0,basechoice,extra;int refined[210];long cycles; 
+ int choose(int m,int r,int j,int k,int&high){
+ slow=work=extra=0;int h=__builtin_popcount(m);cycles=((k?31:0)+h)*31616L+2*(15-h);if(!k&&samples<0)cycles-=h*(26-rr[1].size());high=stop[j];int choice=ids[j][row[j]];if(!k)return choice;high=-1;
+ int second=-1;
+ for(int u:legal[j]){
+ int a=u+210*(k-1);if(v[a]<0){int raw=val(m,r,a);if(samples<0&&a<210){refined[a]=quant(raw);auto x=signals(m,r,a);for(int l=12;l<rr[1].size();l++)raw-=32*rr[1][l].step*rr[1][l].hit(x);}v[a]=quant(raw);}
+ if(v[a]>high||(v[a]==high&&a<choice))second=high,choice=a,high=v[a];else second=max(second,v[a]);}
+ if(high<stop[j])choice=ids[j][row[j]];basechoice=choice;
+ if(samples<0)cycles-=((k?31:0)+h)*(26-rr[1].size());
+ if(k==2||(samples<0?high/32!=second/32:high-second>cap)||(samples==35&&h>5)){high=max(high,stop[j]);return choice;}
+ cycles+=31*(31616L-(samples<0?26-rr[1].size():0));int threshold=samples<0?0:high-cap;
+ high=stop[j];choice=ids[j][row[j]];
+ for(int u:legal[j])if(v[u]>=threshold){
+ int z=v[u];if(samples<0){slow=1;z=refined[u];}
+ if(5-len[u]<=samples){
+ slow=1;z=expected[u];int cost[]={7776,1296,216,36,6};if(samples>=35&&len[u]<3){int size=max(samples,36);z=0;for(int l=0;l<size;l++)z+=stop[draws[u][l]];z/=size;cost[len[u]]=size;}
+ int count=1;for(int f=0;f<6;f++){int c=a[j][f],t=a[u][f];for(int l=1;l<=t;l++)count=count*(c+1-l)/l;}
+ int q=cost[len[u]];work+=q*count;cycles+=count*(q*(h*31615L+2*(15-h))+(samples==5?24:17)*(q==6?1:q==36?2:q==216?3:q==1296?4:5)+2L);}
+ if(z>high||(z==high&&u<choice))choice=u,high=z;}
+ return choice;
+ }
+};
