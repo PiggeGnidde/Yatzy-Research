@@ -1,4 +1,6 @@
 # Bellman-Yatzy • Tre spelprofiler
+
+[Uppföljning med 100 000 träningspartier, tre sätt att öva och prov utan varning](TRAINING.md)
 Kör bash run.sh i denna katalog med GCC och OpenMP. Färdigtränade vikter och skogar från Yatzy-hierarki ingår. Alla namn är lekfulla analogier. Ingen människa har testats. Det här är en jämförelse av mekanismer med olika resursbudgetar.
 
 20 000 träningspartier för minnet, sedan 20 000 nya partier per variant med gemensamma frön. Jämförelsen använder summan av förluster i förväntad poäng vid spelarens egna 45 beslut. Dess väntevärde är skillnaden mot 248,439989. Ett fel är större än 1e-8. Perfekt betyder noll sådana fel. Kolumnen med 95 % felmarginal avser Monte Carlo för en given modell, inte träningsvariation. 
