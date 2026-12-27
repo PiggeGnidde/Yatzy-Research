@@ -1,39 +1,103 @@
 <!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bellman Mk I • Four1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#071e28;color:#f6faf8;font:clamp(14px,1.4vw,20px) system-ui}main{max-width:1320px;margin:auto;padding:2vw}header,.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}header{padding-bottom:1.6vw}b,small{color:#8ce4cf;letter-spacing:1px}h1{font-size:1.35em;margin:0}section{display:grid;grid-template-columns:1.4fr 1fr;gap:2vw}article,aside{background:#11343e;padding:1.6vw;border-radius:20px}button{color:inherit;background:#20515b;font:inherit;border:0;border-radius:10px;padding:.65em;cursor:pointer;touch-action:manipulation}button:enabled:hover{outline:2px solid #ffc867}button:disabled{cursor:default}#dice{display:flex;gap:2%;margin:6% 0 3%}.die{display:grid;grid-template-columns:repeat(3,1fr);gap:10%;width:18.4%;padding:3%;aspect-ratio:1;background:#fff9ed;color:#0c2631;border-radius:16%}.die i{border-radius:100%}.pip{background:currentColor}.held{background:#85ebbd;box-shadow:0 6px #238870}#roll{width:100%;font-size:1.2em;background:#ffc562;color:#102938;font-weight:800;margin:3% 0}#roll:disabled{opacity:.55}#rows{display:grid;grid-template-rows:repeat(8,1fr);grid-auto-flow:column;gap:5px;grid-template-columns:1fr 1fr;margin:12px 0}#rows button{display:flex;justify-content:space-between;padding:.56em .65em;font-size:.88em}#rows button:disabled{background:#092932;color:#acc3c6}#rows button.sel{background:#ffc562;color:#102938}#rows button.sel b{color:#102938}#rows span{color:white}#hint{min-height:3em;font-size:1.1em;margin:1em 0 .4em}footer{margin:1em 0;color:#a6c4c7;font-size:.78em}#log{font: .85em monospace;color:#9dd7cb}#ai{background:#157666}button:focus-visible{outline:3px solid white}@media(max-width:760px){section{display:block}article,aside{margin-bottom:12px;padding:14px}main{padding:10px}header{font-size:.84em}}
+
+main{padding:1.2vw 2vw}header{padding-bottom:1vw}article,aside{padding:1.3vw}
+section{grid-template-columns:1.18fr 1fr;gap:1.4vw}
+.cast{display:grid;grid-template-columns:17% 83%;align-items:center;padding:1vh 0;border-bottom:1px solid #33525a}
+.cast label{font-weight:bold;font-size:.86em;color:#a8cdca}
+.hand{display:flex;gap:3%;align-items:center}
+.die,.blank{width:min(17%,9.2vh,6vw);padding:2.4%;aspect-ratio:1;border-radius:17%;display:grid}
+.die{padding:3%}
+.hand .die{padding:0;grid-template-columns:repeat(3,1fr);gap:10%;border:solid transparent;border-width:min(1.05vh,.7vw)}
+.blank{border:1px dashed #60838a;background:#102e38}
+.held{box-shadow:0 3px #189568}
+.decision{font-size:.92em;line-height:1.25;color:#eff8f6;margin-top:.7vh;min-height:1.25em;grid-column:2}
+.dim{color:#8aa8af}.marked,.marked label,.marked .decision{color:#ffcb6e}
+#rows button.latest:disabled{background:#ffca66;color:#132b31;font-weight:bold}
+#rows button.latest span{color:#132b31}
+#rows button{padding:.49em .55em}
+#roll{margin:0;width:auto;font-size:1em}.actions{display:grid;grid-template-columns:1fr 1fr 1.55fr;gap:8px;margin-top:1.45vh}
+.actions button{font-size:.95em;padding:.75em .2em}.actions button:disabled{opacity:.5}
+#msg{color:#ffdb96;font-size:.89em;min-height:1.3em;margin-top:1vh}
+footer{margin:.85em 0;line-height:1.6}#test{margin:0}#ai{background:#8ee8c7;color:#092932;font-weight:bold}
+@media(max-width:760px){.die,.blank{width:17%}.hand .die{border-width:1.4vw}.cast{grid-template-columns:16% 84%}article,aside{padding:13px}.actions{gap:4px}#rows button{padding:.7em}#turn{font-size:12px}}
 </style>
 <main><header><h1>🎲 Bellman Mk I &nbsp; <small>FOUR1</small></h1><button id="restart">Nytt parti</button></header>
-<section><article><div class="bar"><b id="round"></b><span id="turn"></span></div><div id="dice"></div>
-<div class="bar" id="keys"></div><button id="roll">Kasta</button><div class="bar"><button id="ask">Visa Four1:s val</button><button id="ai">Spela ett AI-drag</button></div><div id="hint" aria-live="polite"></div><div id="log"></div></article>
+<section><article><div class="bar"><b id="round"></b><span id="turn"></span></div>
+<div id="casts" aria-live="polite"></div><div class="actions"><button id="roll">Kasta</button><button id="ask">Förslag · F</button><button id="ai">AI-kast · A</button></div><div id="msg" aria-live="polite"></div></article>
 <aside><div class="bar"><b>PROTOKOLL</b><strong id="total"></strong></div><div id="rows"></div><div class="bar"><span id="upper"></span><span id="bonus"></span></div></aside></section>
-<footer>1–5 sparar eller släpper en tärning · Mellanslag kastar · F visar förslag · A spelar ett AI-drag · Klicka två gånger på vald rad för att bokföra.<p id="test"></p></footer></main>
+<footer>Grönt = spara · Vitt = kasta om vid nästa kast · Gult = bokförd rad &nbsp; | &nbsp; 1–5 väljer tärningar · Mellanslag kastar · A spelar ett kast med Four1
+<details><summary>Teknik och självtest</summary><div id="log"></div><div id="test"></div></details></footer></main>
 <script>
 /*ENGINE*/
 const $=s=>document.getElementById(s),names='Ettor Tvåor Treor Fyror Femmor Sexor Par Tvåpar Triss Fyrtal Liten Stor Kåk Chans Yatzy'.split(' ')
-let board,dice,held,num,pending,msg,log
-function fresh(){board=Array(15).fill(null);dice=[6,5,3,3,1];held=0;num=0;pending=-1;msg='Tryck Kasta för att börja. Tärningarna visar ett exempel.';log='';render()}
+let historyRows,last,autoPick,board,dice,held,num,pending,msg,log
+function fresh(){historyRows=[];last=-1;autoPick=false;board=Array(15).fill(null);dice=[6,5,3,3,1];held=0;num=0;pending=-1;msg='Tryck A för Four1 eller Kasta för att spela själv.';log='';render()}
 const sum=a=>a.reduce((x,y)=>x+(y||0),0),up=()=>sum(board.slice(0,6)),mask=()=>board.reduce((m,v,i)=>m+(v===null?1<<i:0),0)
 function render(){
  let ended=!mask(),r=16-board.filter(v=>v===null).length,p=scores(dice)
- $('round').textContent=ended?'SLUT':'OMGÅNG '+r+' / 15';$('turn').textContent='Kast '+num+' / 3'
+
+ let closed=last>=0
+ $('round').textContent='OMGÅNG '+(closed?r-1:r)+' / 15';$('turn').textContent=ended?'Partiet slut':closed?'Bokförd':num?'Kast '+num+' / 3':'Första kastet'
  $('total').textContent=sum(board)+(up()>=63?50:0)+' p';$('upper').textContent='Övre '+up()+' / 63';$('bonus').textContent='Bonus '+(up()>=63?50:0)
- $('dice').innerHTML='';$('keys').innerHTML=''
- dice.forEach((v,i)=>{let b=document.createElement('button'),keep=held>>i&1;b.className='die'+(keep?' held':'');b.disabled=!num||num===3||ended;b.setAttribute('aria-label','Tärning '+(i+1)+', '+v);b.setAttribute('aria-pressed',!!keep)
- for(let j=0;j<9;j++)b.innerHTML+='<i class="'+(['','4','08','048','0268','02468','023568'][v].includes(j)?'pip':'')+'"></i>'
- b.onclick=()=>{held^=1<<i;pending=-1;msg='Gröna tärningar sparas.';log='';render()};$('dice').append(b);$('keys').innerHTML+='<center style="width:18.4%">'+(keep?'Sparad':i+1)+'</center>'})
- $('rows').innerHTML='';names.forEach((s,i)=>{let b=document.createElement('button');b.disabled=board[i]!==null||!num;b.className=pending===i?'sel':'';b.innerHTML=s+(board[i]===null?'<b>'+(num?p[i]:'·')+'</b>':'<span>'+(board[i]||'–')+'</span>');b.onclick=()=>{if(pending===i)return record(i);pending=i;msg='Bekräfta '+s+' ('+p[i]+' p) genom att trycka på raden igen.';render()};$('rows').append(b)})
+ $('casts').innerHTML=''
+ for(let i=0;i<3;i++){
+  const h=historyRows[i],active=h&&!closed&&i===num-1
+  const el=document.createElement('div');el.className='cast'+(h?.scored?' marked':'')
+  el.innerHTML='<label>Kast '+(i+1)+'</label><div class="hand"></div><div class="decision"></div>'
+  const caption=el.lastElementChild
+  caption.textContent=h?h.desc:closed?'Behövdes inte':'Väntar på kast'
+  if(!h)caption.classList.add('dim')
+  for(let j=0;j<5;j++){
+   let b=document.createElement(h?'button':'div')
+   if(!h)b.className='blank'
+   else{
+    const keep=(h.keep>>j)&1,v=h.d[j];b.className='die'+(keep?' held':'')
+    b.disabled=!active||num===3
+    b.setAttribute('aria-label','Kast '+(i+1)+', tärning '+(j+1)+', '+v);b.setAttribute('aria-pressed',!!keep)
+    for(let q=0;q<9;q++)b.innerHTML+='<i class="'+(['','4','08','048','0268','02468','023568'][v].includes(q)?'pip':'')+'"></i>'
+    b.onclick=()=>{held^=1<<j;pending=-1;autoPick=false;h.keep=held;h.desc=describe(held);msg='Tryck Kasta om eller välj en rad.';render()}
+   }
+   el.children[1].append(b)
+  }
+  $('casts').append(el)
+ }
+ $('rows').innerHTML='';names.forEach((s,i)=>{let b=document.createElement('button');b.disabled=board[i]!==null||!num;b.className=last===i?'latest':pending===i?'sel':'';b.innerHTML=s+(board[i]===null?'<b>'+(num?p[i]:'·')+'</b>':'<span>'+(board[i]||'–')+'</span>');b.onclick=()=>{if(pending===i)return record(i);pending=i;msg='Bekräfta '+s+' ('+p[i]+' p) genom att trycka på raden igen.';render()};$('rows').append(b)})
  $('roll').disabled=ended||num===3||held===31;$('roll').textContent=ended?'Partiet slut':num===3||held===31?'Välj en rad':num?'Kasta om':'Kasta'
- $('ai').disabled=ended;$('ask').disabled=!num||ended;$('hint').textContent=ended?'Slutresultat · '+$('total').textContent:msg;$('log').textContent=log
+
+ $('ai').disabled=ended;$('ask').disabled=!num||ended
+ $('ai').textContent=ended?'Slut':closed?'Nästa omgång · A':num&&!autoPick?'AI-beslut · A':'AI-kast · A'
+ $('msg').textContent=ended?'Slutresultat · '+$('total').textContent:msg;$('log').textContent=log
 }
-function roll(){if(num>=3||!mask()||held===31)return;dice=dice.map((v,i)=>held>>i&1?v:1+Math.floor(Math.random()*6));num++;pending=-1;msg=num===3?'Välj en rad.':'Markera de tärningar du vill spara.';log='';render()}
-function record(i){if(!num||board[i]!==null)return;board[i]=scores(dice)[i];num=held=0;pending=-1;msg=names[i]+' gav '+board[i]+' poäng.';render()}
+function describe(h){let a=dice.filter((v,j)=>h>>j&1);return !a.length?'Kasta om alla fem':a.length===5?'Alla sparade · välj rad':'Spara '+a.join(' · ')+'  →  kasta om '+(5-a.length)}
+function roll(){
+ if(num>=3||!mask()||held===31)return
+ if(!num){historyRows=[];last=-1}
+ else if(!autoPick)Object.assign(historyRows[num-1],{keep:held,desc:describe(held)})
+ dice=dice.map((v,i)=>held>>i&1?v:1+Math.floor(Math.random()*6))
+ num++;pending=-1;autoPick=false
+ historyRows.push({d:[...dice],keep:num===3?0:held,desc:num===3?'Välj en protokollrad':'Välj tärningar eller be om förslag'})
+ msg='Tryck på en ledig rad två gånger för att bokföra.';log='';render()
+}
+function record(i,who='Du'){
+ if(!num||board[i]!==null)return
+ const before=up();board[i]=scores(dice)[i];last=i
+ Object.assign(historyRows[num-1],{scored:true,keep:0,desc:who+' → '+(board[i]?names[i]+' +'+board[i]+' p':'Stryk '+names[i]+' · 0 p')+(before<63&&up()>=63?' · Bonus +50':'')})
+ num=held=0;pending=-1;autoPick=false;msg='Bokfört. Nästa kast startar en ny omgång.';render()
+}
 function ai(play){
- if(!mask())return;if(!num){if(play)roll();return}
- let [a,v]=decide(dice,mask(),up(),3-num),old=dice.join(''),desc=a>=32?names[a-32]+' · '+scores(dice)[a-32]+' p':a?'Spara '+dice.filter((_,i)=>a>>i&1).join(' '):'Kasta om alla'
- pending=-1;if(play){if(a>=32)record(a-32);else{held=a;roll()}}
- msg='Four1 på '+old+' → '+desc;log='choice = '+a+'   •   winner = '+v+' (internt värde)';render()
+ if(!mask())return
+ if(play&&(!num||autoPick))roll()
+ if(!num)return
+ let [a,v]=decide(dice,mask(),up(),3-num),h=historyRows[num-1]
+ log='choice = '+a+'   •   winner = '+v+' (internt värde)';pending=-1
+ if(play&&a>=32)return record(a-32,'Four1')
+ if(play){held=a;h.keep=a;h.desc='Four1 → '+describe(a);autoPick=true;msg='A visar nästa kast och Four1:s beslut.'}
+ else if(!autoPick){h.desc='Förslag → '+(a>=32?names[a-32]+' · '+scores(dice)[a-32]+' p':describe(a));msg='F visar bara förslaget. A låter Four1 spela.'}
+ render()
 }
 $('roll').onclick=roll;$('ask').onclick=()=>ai(false);$('ai').onclick=()=>ai(true);$('restart').onclick=()=>{if(!mask()||confirm('Börja om och rensa protokollet?'))fresh()}
-document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||!['Digit1','Digit2','Digit3','Digit4','Digit5','Space','KeyF','KeyA'].includes(e.code))return;e.preventDefault();if(e.repeat)return;if(e.code==='Space')roll();else if(e.code==='KeyF'||e.code==='KeyA')ai(e.code==='KeyA');else $('dice').children[+e.code.slice(-1)-1].click()})
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||!['Digit1','Digit2','Digit3','Digit4','Digit5','Space','KeyF','KeyA'].includes(e.code))return;e.preventDefault();if(e.repeat)return;if(e.code==='Space')roll();else if(e.code==='KeyF'||e.code==='KeyA')ai(e.code==='KeyA');else $('casts').querySelectorAll('.hand')[num-1]?.children[+e.code.slice(-1)-1].click()})
 fresh();$('test').textContent='Funktionsmodell i JavaScript · '+(vectors.length-failures().length)+' / '+vectors.length+' referensfall godkända · Ett gemensamt protokoll · Sparas inte vid omladdning'
 </script></html>
