@@ -1,0 +1,5 @@
+Build | NAND2 | INV | DFF | NAND2 equivalents excluding macros
+v5 flat | 80739 | 18926 | 9403 | 184292
+v6 flat | 84094 | 20323 | 9470 | 189647
+v6 external working RAM | 34405 | 12306 | 1262 | 58069
+v6 external working RAM and four ROMs | 16007 | 6679 | 1222 | 33684
