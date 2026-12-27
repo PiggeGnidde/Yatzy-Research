@@ -1,0 +1,4 @@
+Info: 	         ICESTORM_LC:    5928/   7680    77%
+Info: 	        ICESTORM_RAM:      32/     32   100%
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 36.15 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 33.84 MHz (PASS at 25.00 MHz)
