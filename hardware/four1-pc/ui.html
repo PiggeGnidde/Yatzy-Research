@@ -1,0 +1,39 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bellman Mk I • Four1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071e28;color:#f6faf8;font:clamp(14px,1.4vw,20px) system-ui}main{max-width:1320px;margin:auto;padding:2vw}header,.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}header{padding-bottom:1.6vw}b,small{color:#8ce4cf;letter-spacing:1px}h1{font-size:1.35em;margin:0}section{display:grid;grid-template-columns:1.4fr 1fr;gap:2vw}article,aside{background:#11343e;padding:1.6vw;border-radius:20px}button{color:inherit;background:#20515b;font:inherit;border:0;border-radius:10px;padding:.65em;cursor:pointer;touch-action:manipulation}button:enabled:hover{outline:2px solid #ffc867}button:disabled{cursor:default}#dice{display:flex;gap:2%;margin:6% 0 3%}.die{display:grid;grid-template-columns:repeat(3,1fr);gap:10%;width:18.4%;padding:3%;aspect-ratio:1;background:#fff9ed;color:#0c2631;border-radius:16%}.die i{border-radius:100%}.pip{background:currentColor}.held{background:#85ebbd;box-shadow:0 6px #238870}#roll{width:100%;font-size:1.2em;background:#ffc562;color:#102938;font-weight:800;margin:3% 0}#roll:disabled{opacity:.55}#rows{display:grid;grid-template-rows:repeat(8,1fr);grid-auto-flow:column;gap:5px;grid-template-columns:1fr 1fr;margin:12px 0}#rows button{display:flex;justify-content:space-between;padding:.56em .65em;font-size:.88em}#rows button:disabled{background:#092932;color:#acc3c6}#rows button.sel{background:#ffc562;color:#102938}#rows button.sel b{color:#102938}#rows span{color:white}#hint{min-height:3em;font-size:1.1em;margin:1em 0 .4em}footer{margin:1em 0;color:#a6c4c7;font-size:.78em}#log{font: .85em monospace;color:#9dd7cb}#ai{background:#157666}button:focus-visible{outline:3px solid white}@media(max-width:760px){section{display:block}article,aside{margin-bottom:12px;padding:14px}main{padding:10px}header{font-size:.84em}}
+</style>
+<main><header><h1>🎲 Bellman Mk I &nbsp; <small>FOUR1</small></h1><button id="restart">Nytt parti</button></header>
+<section><article><div class="bar"><b id="round"></b><span id="turn"></span></div><div id="dice"></div>
+<div class="bar" id="keys"></div><button id="roll">Kasta</button><div class="bar"><button id="ask">Visa Four1:s val</button><button id="ai">Spela ett AI-drag</button></div><div id="hint" aria-live="polite"></div><div id="log"></div></article>
+<aside><div class="bar"><b>PROTOKOLL</b><strong id="total"></strong></div><div id="rows"></div><div class="bar"><span id="upper"></span><span id="bonus"></span></div></aside></section>
+<footer>1–5 sparar eller släpper en tärning · Mellanslag kastar · F visar förslag · A spelar ett AI-drag · Klicka två gånger på vald rad för att bokföra.<p id="test"></p></footer></main>
+<script>
+/*ENGINE*/
+const $=s=>document.getElementById(s),names='Ettor Tvåor Treor Fyror Femmor Sexor Par Tvåpar Triss Fyrtal Liten Stor Kåk Chans Yatzy'.split(' ')
+let board,dice,held,num,pending,msg,log
+function fresh(){board=Array(15).fill(null);dice=[6,5,3,3,1];held=0;num=0;pending=-1;msg='Tryck Kasta för att börja. Tärningarna visar ett exempel.';log='';render()}
+const sum=a=>a.reduce((x,y)=>x+(y||0),0),up=()=>sum(board.slice(0,6)),mask=()=>board.reduce((m,v,i)=>m+(v===null?1<<i:0),0)
+function render(){
+ let ended=!mask(),r=16-board.filter(v=>v===null).length,p=scores(dice)
+ $('round').textContent=ended?'SLUT':'OMGÅNG '+r+' / 15';$('turn').textContent='Kast '+num+' / 3'
+ $('total').textContent=sum(board)+(up()>=63?50:0)+' p';$('upper').textContent='Övre '+up()+' / 63';$('bonus').textContent='Bonus '+(up()>=63?50:0)
+ $('dice').innerHTML='';$('keys').innerHTML=''
+ dice.forEach((v,i)=>{let b=document.createElement('button'),keep=held>>i&1;b.className='die'+(keep?' held':'');b.disabled=!num||num===3||ended;b.setAttribute('aria-label','Tärning '+(i+1)+', '+v);b.setAttribute('aria-pressed',!!keep)
+ for(let j=0;j<9;j++)b.innerHTML+='<i class="'+(['','4','08','048','0268','02468','023568'][v].includes(j)?'pip':'')+'"></i>'
+ b.onclick=()=>{held^=1<<i;pending=-1;msg='Gröna tärningar sparas.';log='';render()};$('dice').append(b);$('keys').innerHTML+='<center style="width:18.4%">'+(keep?'Sparad':i+1)+'</center>'})
+ $('rows').innerHTML='';names.forEach((s,i)=>{let b=document.createElement('button');b.disabled=board[i]!==null||!num;b.className=pending===i?'sel':'';b.innerHTML=s+(board[i]===null?'<b>'+(num?p[i]:'·')+'</b>':'<span>'+(board[i]||'–')+'</span>');b.onclick=()=>{if(pending===i)return record(i);pending=i;msg='Bekräfta '+s+' ('+p[i]+' p) genom att trycka på raden igen.';render()};$('rows').append(b)})
+ $('roll').disabled=ended||num===3||held===31;$('roll').textContent=ended?'Partiet slut':num===3||held===31?'Välj en rad':num?'Kasta om':'Kasta'
+ $('ai').disabled=ended;$('ask').disabled=!num||ended;$('hint').textContent=ended?'Slutresultat · '+$('total').textContent:msg;$('log').textContent=log
+}
+function roll(){if(num>=3||!mask()||held===31)return;dice=dice.map((v,i)=>held>>i&1?v:1+Math.floor(Math.random()*6));num++;pending=-1;msg=num===3?'Välj en rad.':'Markera de tärningar du vill spara.';log='';render()}
+function record(i){if(!num||board[i]!==null)return;board[i]=scores(dice)[i];num=held=0;pending=-1;msg=names[i]+' gav '+board[i]+' poäng.';render()}
+function ai(play){
+ if(!mask())return;if(!num){if(play)roll();return}
+ let [a,v]=decide(dice,mask(),up(),3-num),old=dice.join(''),desc=a>=32?names[a-32]+' · '+scores(dice)[a-32]+' p':a?'Spara '+dice.filter((_,i)=>a>>i&1).join(' '):'Kasta om alla'
+ pending=-1;if(play){if(a>=32)record(a-32);else{held=a;roll()}}
+ msg='Four1 på '+old+' → '+desc;log='choice = '+a+'   •   winner = '+v+' (internt värde)';render()
+}
+$('roll').onclick=roll;$('ask').onclick=()=>ai(false);$('ai').onclick=()=>ai(true);$('restart').onclick=()=>{if(!mask()||confirm('Börja om och rensa protokollet?'))fresh()}
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||!['Digit1','Digit2','Digit3','Digit4','Digit5','Space','KeyF','KeyA'].includes(e.code))return;e.preventDefault();if(e.repeat)return;if(e.code==='Space')roll();else if(e.code==='KeyF'||e.code==='KeyA')ai(e.code==='KeyA');else $('dice').children[+e.code.slice(-1)-1].click()})
+fresh();$('test').textContent='Funktionsmodell i JavaScript · '+(vectors.length-failures().length)+' / '+vectors.length+' referensfall godkända · Ett gemensamt protokoll · Sparas inte vid omladdning'
+</script></html>
