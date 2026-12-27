@@ -1,0 +1,2 @@
+set -eu
+g++ -I"${D:-../../neural/clock600}" -march=native -O3 -fopenmp "$1.cpp" -o "$1"

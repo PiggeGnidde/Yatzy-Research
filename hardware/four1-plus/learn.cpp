@@ -25,7 +25,7 @@ int main(){prepare();Entry a[46];int n=0,id=0;
  float d=clamp(1024*(a[0].q-a[j].q)-gap,-1152.f,1152.f);
  float wt=1.f/(1+gap/350.f)/(j==1?1:2);
  p.push_back({item(a[0]),item(a[j]),wt,d});
- }return 0;}
+ }}
  n=0;}
  cerr<<p.size()<<endl;
  for(int b=0;b<48;b++){
