@@ -17,4 +17,14 @@ corr='+'.join(f'Number(0x{v}n>>BigInt([{k}].reduce((a,b)=>a*2+Number(b),0))&1n)'
 tests=[list(map(int,l.split())) for f in ('original','mixed') for l in (d/(f+'.tsv')).read_text().splitlines()]
 js+=Path('engine.js').read_text().replace('/*HOLD*/',hold).replace('/*CORR*/',corr)+'\nconst vectors='+json.dumps(tests)+';\n'
 Path('engine.out.js').write_text(js)
-if Path('ui.html').exists():Path('Four1.html').write_text(Path('ui.html').read_text().replace('/*ENGINE*/',js))
+import base64,zlib,struct,subprocess,tempfile
+if len(sys.argv)>2:
+ raw=Path(sys.argv[2]).read_bytes()
+else:
+ with tempfile.TemporaryDirectory() as tmp:
+  subprocess.run(['g++','-O3','-fopenmp',str((d.parent/'game.cpp').resolve()),'-o','solve'],cwd=tmp,check=True)
+  subprocess.run(['./solve'],cwd=tmp,check=True)
+  raw=(Path(tmp)/'V').read_bytes()
+assert len(raw)==16777216 and abs(struct.unpack('<d',raw[-8:])[0]-248.439989378)<1e-8
+html=Path('ui.html').read_text().replace('/*ENGINE*/',js).replace('/*JUDGE*/',Path('judge.js').read_text())
+Path('Four1-v3.html').write_text(html.replace('B64_DATA',base64.b64encode(zlib.compress(raw,3)).decode()))

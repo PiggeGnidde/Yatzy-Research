@@ -22,18 +22,42 @@ section{grid-template-columns:1.18fr 1fr;gap:1.4vw}
 #msg{color:#ffdb96;font-size:.89em;min-height:1.3em;margin-top:1vh}
 footer{margin:.85em 0;line-height:1.6}#test{margin:0}#ai{background:#8ee8c7;color:#092932;font-weight:bold}
 @media(max-width:760px){.die,.blank{width:17%}.hand .die{border-width:1.4vw}.cast{grid-template-columns:16% 84%}article,aside{padding:13px}.actions{gap:4px}#rows button{padding:.7em}#turn{font-size:12px}}
+
+main{padding-top:.6vw}header{padding-bottom:.55vw}
+section{grid-template-columns:1.22fr 1fr;gap:1vw}
+article,aside{padding:1vw 1.3vw}
+.cast{padding:.68vh 0;grid-template-columns:15% 85%}
+.hand .die,.hand .blank{width:min(16%,7.3vh,6vw)}
+.hand .die{border-width:min(.92vh,.73vw)}
+.hand{gap:4%}.decision{grid-column:1/-1;margin:.55vh 0 0;min-height:1.2em;font-size:.88em}
+.entry{display:grid;grid-template-columns:23% 1fr 22%;line-height:1.25;color:#eff8f6;padding:0 4px;font-variant-numeric:tabular-nums}
+.entry strong{font-weight:550;color:#a8cdca}.entry em{font-weight:650;font-style:normal;text-align:right}.entry:last-child{background:#092b35;border-radius:4px}
+.entry:last-child strong,.ok{color:#8ce4cf}.loss{color:#ffb080}.marked .entry:first-child span{color:#ffd37a;font-weight:bold}
+#rows{margin:8px 0;gap:4px}#rows button{padding:.39em .52em}
+#summary{display:flex;justify-content:space-between;margin:9px 0;font-size:.85em}
+#summary b{display:block;font-size:1.34em;font-variant-numeric:tabular-nums}
+#judge{margin-top:1.5vh;border-top:1px solid #47616b;padding-top:1.5vh}
+#judge .bar{font-size:.87em}#duel{font-size:.84em}#open{padding:.35em .65em;font-size:.94em}
+#msg{font-size:.8em}footer{margin-top:8px}.actions{margin-top:1vh}
+dialog{background:#10343e;color:white;border:1px solid #53757c;border-radius:14px;width:min(92vw,650px);max-height:85vh}
+dialog::backdrop{background:#011018cf}
+dialog .bar{position:sticky;top:-1em;background:#10343e;padding:.6em 0}
+.past{padding:12px 0;border-top:1px solid #53757c}.past b{display:block;margin-bottom:6px}
+#loading{padding:10vh;text-align:center}
+@media(max-width:760px){.cast{grid-template-columns:18% 82%}.hand .die,.hand .blank{width:16%}.hand .die{border-width:1.25vw}article,aside{padding:12px}.entry{font-size:14px}.decision{font-size:14px}}
 </style>
-<main><header><h1>🎲 Bellman Mk I &nbsp; <small>FOUR1</small></h1><button id="restart">Nytt parti</button></header>
+<div id="loading">Läser Bellman-tabellen …</div><main hidden><header><h1>🎲 Bellman Mk I &nbsp; <small>FOUR1 · BELLMAN</small></h1><button id="restart">Nytt parti</button></header>
 <section><article><div class="bar"><b id="round"></b><span id="turn"></span></div>
 <div id="casts" aria-live="polite"></div><div class="actions"><button id="roll">Kasta</button><button id="ask">Förslag · F</button><button id="ai">AI-kast · A</button></div><div id="msg" aria-live="polite"></div></article>
-<aside><div class="bar"><b>PROTOKOLL</b><strong id="total"></strong></div><div id="rows"></div><div class="bar"><span id="upper"></span><span id="bonus"></span></div></aside></section>
-<footer>Grönt = spara · Vitt = kasta om vid nästa kast · Gult = bokförd rad &nbsp; | &nbsp; 1–5 väljer tärningar · Mellanslag kastar · A spelar ett kast med Four1
+<aside><div class="bar"><b>PROTOKOLL</b><strong id="total"></strong></div><div id="rows"></div><div class="bar"><span id="upper"></span><span id="bonus"></span></div><div id="judge"><div class="bar"><b>BELLMANFÖRLUST</b><button id="open">Alla beslut</button></div><div id="summary"></div><div id="duel"></div></div></aside></section>
+<dialog id="history"><div class="bar"><b>Alla beslut</b><button id="close">Stäng</button></div><p>Förlust i förväntade poäng. Lägre är bättre. Four1 bedöms i samma lägen som den som spelade. Du* betyder att ett förslag visats. Vid lika värde visas ett av de optimala dragen.</p><div id="review"></div></dialog><footer>Förlust i poäng till höger · Du* = förslag visat · Grönt = spara · Vitt = kasta om vid nästa kast · Gult = bokförd rad &nbsp; | &nbsp; 1–5 väljer tärningar · Mellanslag kastar · A spelar ett kast med Four1
 <details><summary>Teknik och självtest</summary><div id="log"></div><div id="test"></div></details></footer></main>
-<script>
+<script id="values" type="application/octet-stream">B64_DATA</script><script>
 /*ENGINE*/
+/*JUDGE*/
 const $=s=>document.getElementById(s),names='Ettor Tvåor Treor Fyror Femmor Sexor Par Tvåpar Triss Fyrtal Liten Stor Kåk Chans Yatzy'.split(' ')
 let historyRows,last,autoPick,board,dice,held,num,pending,msg,log
-function fresh(){historyRows=[];last=-1;autoPick=false;board=Array(15).fill(null);dice=[6,5,3,3,1];held=0;num=0;pending=-1;msg='Tryck A för Four1 eller Kasta för att spela själv.';log='';render()}
+function fresh(){timeline=[];historyRows=[];last=-1;autoPick=false;board=Array(15).fill(null);dice=[6,5,3,3,1];held=0;num=0;pending=-1;msg='Tryck A för Four1 eller Kasta för att spela själv.';log='';render()}
 const sum=a=>a.reduce((x,y)=>x+(y||0),0),up=()=>sum(board.slice(0,6)),mask=()=>board.reduce((m,v,i)=>m+(v===null?1<<i:0),0)
 function render(){
  let ended=!mask(),r=16-board.filter(v=>v===null).length,p=scores(dice)
@@ -48,6 +72,7 @@ function render(){
   el.innerHTML='<label>Kast '+(i+1)+'</label><div class="hand"></div><div class="decision"></div>'
   const caption=el.lastElementChild
   caption.textContent=h?h.desc:closed?'Behövdes inte':'Väntar på kast'
+  if(h?.report)caption.innerHTML=comparison(h.report)
   if(!h)caption.classList.add('dim')
   for(let j=0;j<5;j++){
    let b=document.createElement(h?'button':'div')
@@ -57,7 +82,7 @@ function render(){
     b.disabled=!active||num===3
     b.setAttribute('aria-label','Kast '+(i+1)+', tärning '+(j+1)+', '+v);b.setAttribute('aria-pressed',!!keep)
     for(let q=0;q<9;q++)b.innerHTML+='<i class="'+(['','4','08','048','0268','02468','023568'][v].includes(q)?'pip':'')+'"></i>'
-    b.onclick=()=>{held^=1<<j;pending=-1;autoPick=false;h.keep=held;h.desc=describe(held);msg='Tryck Kasta om eller välj en rad.';render()}
+    b.onclick=()=>{if(h.report)h.hint=true;delete h.report;held^=1<<j;pending=-1;autoPick=false;h.keep=held;h.desc=describe(held);msg='Tryck Kasta om eller välj en rad.';render()}
    }
    el.children[1].append(b)
   }
@@ -68,13 +93,16 @@ function render(){
 
  $('ai').disabled=ended;$('ask').disabled=!num||ended
  $('ai').textContent=ended?'Slut':closed?'Nästa omgång · A':num&&!autoPick?'AI-beslut · A':'AI-kast · A'
- $('msg').textContent=ended?'Slutresultat · '+$('total').textContent:msg;$('log').textContent=log
+ $('msg').textContent=ended?'Slutresultat · '+$('total').textContent:msg;$('log').textContent=log;updateJudge()
 }
 function describe(h){let a=dice.filter((v,j)=>h>>j&1);return !a.length?'Kasta om alla fem':a.length===5?'Alla sparade · välj rad':'Spara '+a.join(' · ')+'  →  kasta om '+(5-a.length)}
 function roll(){
  if(num>=3||!mask()||held===31)return
- if(!num){historyRows=[];last=-1}
- else if(!autoPick)Object.assign(historyRows[num-1],{keep:held,desc:describe(held)})
+ if(!num){timeline=reports();historyRows=[];last=-1}
+ else if(!autoPick){
+   Object.assign(historyRows[num-1],{keep:held,desc:describe(held)})
+   assess(held,'Du')
+ }
  dice=dice.map((v,i)=>held>>i&1?v:1+Math.floor(Math.random()*6))
  num++;pending=-1;autoPick=false
  historyRows.push({d:[...dice],keep:num===3?0:held,desc:num===3?'Välj en protokollrad':'Välj tärningar eller be om förslag'})
@@ -82,6 +110,8 @@ function roll(){
 }
 function record(i,who='Du'){
  if(!num||board[i]!==null)return
+ if(autoPick&&who==='Du')historyRows[num-1].hint=true
+ assess(32+i,who)
  const before=up();board[i]=scores(dice)[i];last=i
  Object.assign(historyRows[num-1],{scored:true,keep:0,desc:who+' → '+(board[i]?names[i]+' +'+board[i]+' p':'Stryk '+names[i]+' · 0 p')+(before<63&&up()>=63?' · Bonus +50':'')})
  num=held=0;pending=-1;autoPick=false;msg='Bokfört. Nästa kast startar en ny omgång.';render()
@@ -93,11 +123,11 @@ function ai(play){
  let [a,v]=decide(dice,mask(),up(),3-num),h=historyRows[num-1]
  log='choice = '+a+'   •   winner = '+v+' (internt värde)';pending=-1
  if(play&&a>=32)return record(a-32,'Four1')
- if(play){held=a;h.keep=a;h.desc='Four1 → '+describe(a);autoPick=true;msg='A visar nästa kast och Four1:s beslut.'}
- else if(!autoPick){h.desc='Förslag → '+(a>=32?names[a-32]+' · '+scores(dice)[a-32]+' p':describe(a));msg='F visar bara förslaget. A låter Four1 spela.'}
+ if(play){assess(a,'Four1');held=a;h.keep=a;h.desc='Four1 → '+describe(a);autoPick=true;msg='A visar nästa kast och Four1:s beslut.'}
+ else if(!autoPick){h.hint=true;h.desc='Förslag → '+(a>=32?names[a-32]+' · '+scores(dice)[a-32]+' p':describe(a));msg='F visar bara förslaget. A låter Four1 spela.'}
  render()
 }
 $('roll').onclick=roll;$('ask').onclick=()=>ai(false);$('ai').onclick=()=>ai(true);$('restart').onclick=()=>{if(!mask()||confirm('Börja om och rensa protokollet?'))fresh()}
-document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||!['Digit1','Digit2','Digit3','Digit4','Digit5','Space','KeyF','KeyA'].includes(e.code))return;e.preventDefault();if(e.repeat)return;if(e.code==='Space')roll();else if(e.code==='KeyF'||e.code==='KeyA')ai(e.code==='KeyA');else $('casts').querySelectorAll('.hand')[num-1]?.children[+e.code.slice(-1)-1].click()})
-fresh();$('test').textContent='Funktionsmodell i JavaScript · '+(vectors.length-failures().length)+' / '+vectors.length+' referensfall godkända · Ett gemensamt protokoll · Sparas inte vid omladdning'
+document.addEventListener('keydown',e=>{if(!board||$('history').open||e.altKey||e.ctrlKey||e.metaKey||!['Digit1','Digit2','Digit3','Digit4','Digit5','Space','KeyF','KeyA'].includes(e.code))return;e.preventDefault();if(e.repeat)return;if(e.code==='Space')roll();else if(e.code==='KeyF'||e.code==='KeyA')ai(e.code==='KeyA');else $('casts').querySelectorAll('.hand')[num-1]?.children[+e.code.slice(-1)-1].click()})
+$('open').onclick=()=>{drawHistory();$('history').showModal();$('history').scrollTop=0};$('close').onclick=()=>$('history').close();boot();$('test').textContent='Funktionsmodell i JavaScript · '+(vectors.length-failures().length)+' / '+vectors.length+' referensfall godkända · Ett gemensamt protokoll · Sparas inte vid omladdning'
 </script></html>
