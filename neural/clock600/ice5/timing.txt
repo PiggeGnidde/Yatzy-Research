@@ -1,0 +1,32 @@
+ice/route.log
+Info: 	         ICESTORM_LC:    4086/   7680    53%
+Info: 	        ICESTORM_RAM:       1/     32     3%
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 22.23 MHz (PASS at 22.00 MHz)
+Info:      setup  0.34  46.75 Source nn.term_SB_DFFE_Q_D_SB_LUT4_O_LC.I3
+Info:      setup  0.34  47.59 Source nn.term_SB_DFFE_Q_D_SB_LUT4_O_LC.I3
+Warning: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 21.39 MHz (FAIL at 22.00 MHz)
+2 warnings, 0 errors
+ice5/route.log
+Info: 	         ICESTORM_LC:    4563/   7680    59%
+Info: 	        ICESTORM_RAM:       1/     32     3%
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 33.01 MHz (PASS at 25.00 MHz)
+Info:      setup  0.10  30.28 Source choice_SB_DFFE_Q_2_DFFLC.CEN
+Info:      setup  0.10  29.91 Source choice_SB_DFFE_Q_2_DFFLC.CEN
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 33.03 MHz (PASS at 25.00 MHz)
+1 warning, 0 errors
+ice5/route2.log
+Info: 	         ICESTORM_LC:    4563/   7680    59%
+Info: 	        ICESTORM_RAM:       1/     32     3%
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 34.76 MHz (PASS at 25.00 MHz)
+Info:      setup  0.47  29.59 Source enc.features[52]_SB_DFF_Q_1_DFFLC.I0
+Info:      setup  0.47  32.52 Source enc.features[52]_SB_DFF_Q_1_DFFLC.I0
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 33.80 MHz (PASS at 25.00 MHz)
+1 warning, 0 errors
+ice5/route3.log
+Info: 	         ICESTORM_LC:    4563/   7680    59%
+Info: 	        ICESTORM_RAM:       1/     32     3%
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 33.48 MHz (PASS at 25.00 MHz)
+Info:      setup  0.34  29.52 Source enc.sb_SB_DFFESR_Q_D_SB_LUT4_O_LC.I3
+Info:      setup  0.47  32.56 Source enc.features[52]_SB_DFF_Q_1_DFFLC.I0
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 33.88 MHz (PASS at 25.00 MHz)
+1 warning, 0 errors
