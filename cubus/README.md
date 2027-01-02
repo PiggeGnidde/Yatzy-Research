@@ -11,6 +11,10 @@ Alice sees her own landings in Bellman-optimal Nordic Yatzy. Each experiment cha
 
 This example uses random starting genes. In a separate test, 12/20 initially blank lineages learned the eight-tick alarm and kept it going for 30 periods with reset suppressed. With variable pauses, a short delay emerged instead. The circuitry evolved by mutation and selection over 350 generations. An external evaluator calibrates output labels and chooses the fittest circuits. The learned timing rule is not a self-generated oscillator.
 
+## WP4 · The evolution of apparently useless knowledge
+
+[Explore the last-day test](wp4/), research economies, cultural acceleration, transmitting a theory and the billion-second experiment.
+
 ## WP3 · From oscillators to curiosity
 
 [Start with the WP3 results](wp3/). Alice now faces noisy clocks, ambiguous vibrations, changes of controller, local signalling conventions and a price for asking one more question.

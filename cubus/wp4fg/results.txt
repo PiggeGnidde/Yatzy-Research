@@ -1,0 +1,43 @@
+Train and test counts 594293 296998
+Bellman
+n windows constant partition gradient table (#wins)
+64 128 119 8 1 0
+256 128 49 66 13 0
+1024 128 0 22 106 0
+4096 128 0 0 127 1
+16384 36 0 0 22 14
+model header train_delta_bits test_bits_per_wait
+constant 8 29055.03 0.9980261
+partition 19 6685.76 0.9598535
+gradient 24 384.02 0.9488514
+table 38 0.0 0.9481642
+packet 11011110101001010110101110011011100010 anonymous probabilities [0.47656, 0.64844, 0.35156, 0.72656, 0.42969, 0.53906]
+semantic length each 39 log2 likelihood ratio 0
+n blocks KT unaided, received incl. packet, cyclic mismatch incl. packet, mean savings, SE across blocks, savings per student in classes of 3, savings vs 9-bit constant
+16 18562 17.566 54.171 57.166 -36.605 0.015 -10.605 -29.202
+64 4640 68.614 99.683 111.664 -31.069 0.037 -5.069 -26.809
+256 1160 256.868 281.731 329.655 -24.862 0.073 1.138 -17.235
+1024 290 991.034 1009.922 1201.619 -18.888 0.142 7.112 21.058
+4096 72 3909.788 3922.54 4689.503 -12.752 0.31 13.248 174.349
+16384 18 15566.568 15573.16 18641.011 -6.592 0.403 19.408 787.395
+shuffled
+n windows constant partition gradient table (#wins)
+64 128 128 0 0 0
+256 128 128 0 0 0
+1024 128 127 1 0 0
+4096 128 128 0 0 0
+16384 36 36 0 0 0
+model header train_delta_bits test_bits_per_wait
+constant 8 0.0 0.9980261
+partition 19 11.0 0.9980261
+gradient 24 16.0 0.9980261
+table 38 30.0 0.9980261
+packet 00100001 anonymous probabilities [0.52344, 0.52344, 0.52344, 0.52344, 0.52344, 0.52344]
+semantic length each 9 log2 likelihood ratio 0
+n blocks KT unaided, received incl. packet, cyclic mismatch incl. packet, mean savings, SE across blocks, savings per student in classes of 3, savings vs 9-bit constant
+16 18562 18.053 24.968 24.968 -6.915 0.015 -0.915 0.0
+64 4640 71.582 72.874 72.874 -1.292 0.038 4.708 0.0
+256 1160 269.476 264.494 264.494 4.982 0.072 10.982 -0.0
+1024 290 1042.204 1030.977 1030.977 11.227 0.142 17.227 -0.0
+4096 72 4114.306 4096.908 4096.908 17.399 0.283 23.399 -0.0
+16384 18 16383.707 16360.63 16360.63 23.077 0.651 29.077 -0.0

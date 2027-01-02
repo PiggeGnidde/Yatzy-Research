@@ -1,0 +1,9 @@
+gross benefits {'uniform': np.float64(0.1428571428571429), 'near': np.float64(0.5), 'far': np.float64(0.0)}
+uniform best [0, 14, 0, 1, 0, 1] net 0.0090778 optimal 24 of 24 mean rates [0.46667 0.      0.46667 0.     ]
+near best [0, 30, 0, 1, 0, 1] net 0.095 optimal 24 of 24 mean rates [1. 0. 1. 0.]
+far best [0, 0, 0, 0, 0, 0] net 0.0 optimal 24 of 24 mean rates [0. 0. 0. 0.]
+shared best [0, 12, 0, 0, 0, 0] net 0.0077143 optimal 24 of 24 mean rates [0.4 0.4 0.4 0.4]
+costly best [0, 12, 0, 0, 0, 0] net 0.0077143 optimal 24 of 24 mean rates [0.4 0.4 0.4 0.4]
+day_unseen best [0, 14, 0, 1, 0, 0] net 0.0096444 optimal 24 of 24 mean rates [0.46667 0.      0.46667 0.38889]
+no_heirs best [0, 14, 0, 1, 0, 1] net 0.0096333 optimal 24 of 24 mean rates [0.46667 0.      0.31111 0.     ]
+ordinary_only best [0, 14, 0, 0, 0, 0] net 0.0113333 optimal 24 of 24 mean rates [0.46667 0.25278 0.21389 0.27222]
