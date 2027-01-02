@@ -1,0 +1,5 @@
+supplied optimal_probe 0.0239386 mean_evolved_probe 0.0216059 always_first -0.0073802
+Bayes optimal_probe 3.16e-05 mean_evolved_probe -0.0101969 always_first -0.0213655
+Bayes price 0.01 optimal_net 0.0081853 mean_evolved_net 0.0077795 prob_probe 0.966935
+Bayes price 0.03 optimal_net 3.16e-05 mean_evolved_net 0.0 prob_probe 0.0
+Bayes price 0.05 optimal_net 7.5e-06 mean_evolved_net 0.0 prob_probe 0.0

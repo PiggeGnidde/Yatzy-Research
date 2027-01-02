@@ -1,0 +1,19 @@
+P(long|one or six) [0.36214033 0.73419436]
+stable 0.03 standard mean 0.0 0.40953 0.27927 0.3112 0.02116 positive 20 of 20
+stable 0.03 no_persistence mean 0.0 0.40953 0.27927 0.3112 -0.00609 positive 0 of 20
+stable 0.03 stronger mean 0.0 0.55755 0.20749 0.23497 0.10181 positive 20 of 20
+reset 0.03 standard mean 0.0 0.16993 0.10247 0.7276 0.01234 positive 20 of 20
+reset 0.03 no_persistence mean 0.0 0.16993 0.10247 0.7276 0.00101 positive 19 of 20
+reset 0.03 stronger mean 0.0 0.31928 0.09329 0.58743 0.05903 positive 20 of 20
+stable 0.15 standard mean 0.0 0.0 0.0 1.0 0.0 positive 0 of 20
+stable 0.15 no_persistence mean 0.0 0.0 0.0 1.0 0.0 positive 0 of 20
+stable 0.15 stronger mean 0.0 0.0 0.0 1.0 0.0 positive 0 of 20
+always_first 0.03 standard mean 0.33149 0.33428 0.33423 0.0 -0.01021 positive 0 of 1
+always_first 0.03 no_persistence mean 0.33149 0.33428 0.33423 0.0 -0.03205 positive 0 of 1
+always_first 0.03 stronger mean 0.33149 0.33428 0.33423 0.0 0.04174 positive 1 of 1
+max_variation 0.03 standard mean 0.0 0.29399 0.70601 0.0 -0.01121 positive 0 of 1
+max_variation 0.03 no_persistence mean 0.0 0.29399 0.70601 0.0 -0.03077 positive 0 of 1
+max_variation 0.03 stronger mean 2e-05 0.07516 0.92482 0.0 -0.01687 positive 0 of 1
+skip 0.03 standard mean 0.0 0.0 0.0 1.0 0.0 positive 0 of 1
+skip 0.03 no_persistence mean 0.0 0.0 0.0 1.0 0.0 positive 0 of 1
+skip 0.03 stronger mean 0.0 0.0 0.0 1.0 0.0 positive 0 of 1

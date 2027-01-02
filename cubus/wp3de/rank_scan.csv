@@ -1,0 +1,9 @@
+after,detected,detected_and_within_one_block
+0,0.0738,0.0134
+1,0.0626,0.0106
+5,0.0892,0.0184
+20,0.2536,0.0836
+100,1.0,0.9708
+permuted,1.0,0.9682
+same_law,0.0678,0.0114
+slow_clock,0.0664,0.011
