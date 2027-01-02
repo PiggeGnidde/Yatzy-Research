@@ -1,0 +1,7 @@
+events_SHA256 523deb7ca6fa0c1a90d1fd127c22fee128da2dc54c3695e0a61b793cafe26589
+landings 891580
+rescale False blocks 217 P(top6) 0.61751 strict 81
+rescale True blocks 217 P(top6) 0.99539 strict 188
+blank fixed networks 20 gain bits/wait min median max 0.1580116 0.1580116 0.1620829
+mixed fixed networks 20 gain bits/wait min median max 0.1580116 0.1580116 0.168071
+equal fixed networks 20 gain bits/wait min median max 3.6170833 3.6170833 3.692975

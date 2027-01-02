@@ -1,0 +1,22 @@
+Equal clock: tick histogram {8: 633888, 16: 110770, 24: 146633}
+Equal clock: largest multiple of GCD 3
+Discovery peak lag 30 lift 2.5141
+Confirmation lag / real lift / shuffled lift
+30 2.4971 1.087
+60 1.8135 1.047
+Confirmation peak lag 29
+Shuffled maximum over 80 lags 1.1163
+Assumed short mean 2
+first winning K 3 rounds per game 14.239 deviance 64.8
+Delta penalized score for K=1..7 [573335.06, 6694.34, 0.0, 38.98, 75.87, 115.57, 153.77]
+second winning K 3 rounds per game 15.225 deviance 46.58
+Delta penalized score for K=1..7 [571114.51, 6681.24, 0.0, 39.01, 89.34, 114.77, 155.11]
+pooled winning K 3 rounds per game 14.936 deviance 56.91
+Delta penalized score for K=1..7 [1144521.02, 13411.01, 0.0, 41.03, 80.76, 121.41, 161.73]
+K forced to 5: rounds per game 13.036
+Assumed short mean 1.9
+pooled winning K 3 rounds per game 16.592 deviance 1465.31
+Delta penalized score for K=1..7 [1143112.62, 19944.07, 0.0, 41.1, 29.54, 67.38, 101.9]
+Assumed short mean 2.1
+pooled winning K 3 rounds per game 10.735 deviance 1007.8
+Delta penalized score for K=1..7 [1143570.14, 9024.94, 0.0, 37.56, 59.33, 95.34, 136.39]

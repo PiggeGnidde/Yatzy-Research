@@ -1,0 +1,16 @@
+mixed train/test 594293 296998 base/age loss 5.708444759463647 5.511913875501842 age gain 0.1965308839618043
+seed 1 [1, 350, 3, 1, np.float64(0.15820519954011925), np.float64(80.49889989344696), np.float64(-7.35659310535365)] [2 0 1 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3
+ 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3
+ 3] [0.00422146 0.02137931 0.00011695 0.05833713]
+gen 0 min/median/max gain [0.13231354 0.13581628 0.1582052 ] median frozen gain -7.35659310535365 median transient, period [3. 1.] positive 20
+gen 350 min/median/max gain [0.1582052  0.1582052  0.16841425] median frozen gain -7.35659310535365 median transient, period [3. 1.] positive 20
+geometric train/test 594293 296998 base/age loss 5.702071322117802 5.702186021554157 age gain -0.00011469943635500357
+gen 0 min/median/max gain [-1.98453678e-05 -1.16497995e-05  6.14900120e-07] median frozen gain -1.553060059045208e-05 median transient, period [3. 1.] positive 1
+gen 350 min/median/max gain [-3.36367106e-05 -2.57881986e-05 -1.16448877e-05] median frozen gain -1.8815242936121024e-05 median transient, period [5. 9.] positive 0
+blank train/test 594293 296998 base/age loss 5.708444759463647 5.511913875501842 age gain 0.1965308839618043
+gen 0 min/median/max gain [-1.24344979e-14 -1.24344979e-14 -1.24344979e-14] median frozen gain -8.881784197001252e-16 median transient, period [0. 1.] positive 0
+gen 350 min/median/max gain [0.1582052 0.1582052 0.1624986] median frozen gain -7.35659310535365 median transient, period [3. 1.] positive 20
+equal train/test 594293 296998 base/age loss 4.918385619905009 1.1518515783046828 age gain 3.766534041600326
+seed 1 [1, 350, 2, 8, np.float64(3.6167243050379363), np.float64(96.02261031208579), np.float64(-18.60901629017893)] [3 3 3 3 3 3 3 2 3 3 3 3 3 3 3 2 3 3 3 3 3 3 3 2] [5.00000000e-01 5.00000000e-01 6.88137573e-01 8.27078415e-08]
+gen 0 min/median/max gain [1.06796899 1.36983651 2.21890275] median frozen gain -17.801662498258747 median transient, period [1.5 4. ] positive 20
+gen 350 min/median/max gain [3.61672431 3.61672431 3.69259197] median frozen gain -18.60901629017893 median transient, period [1. 8.] positive 20
